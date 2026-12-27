@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聯盟戰棋 3 徽章局選陣協助器｜繁中即時版（自動跨季更新）</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elev: #121826;
+      --bg-card: #161e2e;
+      --bg-hover: #1e293d;
+      --border: #263248;
+      --border-strong: #3a4c6e;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --cost1: #94a3b8;
+      --cost2: #22c55e;
+      --cost3: #3b82f6;
+      --cost4: #c026d3;
+      --cost5: #f59e0b;
+      --cost7: #ec4899;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #7c3aed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .brand .subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .pill.live {
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-danger { border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.12); border-color: var(--rose); }
+
+    /* Sticky 3-Slot Emblem Dock */
+    .dock {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .slots-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 158px;
+      height: 46px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .slot.filled {
+      border-style: solid;
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+      color: var(--text);
+    }
+    .slot.filled:hover {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.1);
+    }
+    .slot img {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .slot-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      overflow: hidden;
+    }
+    .slot-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+    .slot-stat {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .slot-remove {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-left: 4px;
+    }
+
+    .dock-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    /* Emblem Picker Panel */
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .picker-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .picker-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .picker-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      width: 185px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .emblem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 8px;
+    }
+    .emblem-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      position: relative;
+      user-select: none;
+    }
+    .emblem-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .emblem-btn.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    .emblem-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .emblem-icon-wrap.is-trait-fallback {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #272011, #1e293b);
+      padding: 4px;
+    }
+    .emblem-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .emblem-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .emblem-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .emblem-sub {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .avg-good { color: #34d399; font-weight: 700; }
+    .avg-mid { color: #fbbf24; font-weight: 700; }
+    .avg-weak { color: #fb7185; font-weight: 700; }
+    .emb-count-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--gold);
+      color: #0b0f19;
+      font-size: 0.7rem;
+      font-weight: 900;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .uncraft-dot {
+      display: inline-block;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
+      font-size: 0.65rem;
+    }
+
+    /* Quick Verdict Banner */
+    .verdict-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .verdict-main {
+      font-size: 0.88rem;
+    }
+    .verdict-main strong { color: #fde68a; }
+    .verdict-emblems {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .v-chip {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    /* Result Tabs */
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: #1d4ed8;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    .tab-count {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.28);
+      font-size: 0.72rem;
+    }
+
+    /* Comp Cards */
+    .comp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      transition: border-color 0.15s;
+    }
+    .comp-card:hover { border-color: var(--border-strong); }
+    .comp-card.is-full3 { border-left: 4px solid var(--emerald); }
+    .comp-card.is-drop1 { border-left: 4px solid var(--gold); }
+    .comp-card.is-solver { border-left: 4px solid var(--purple); }
+
+    .comp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .comp-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tier-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .tier-S { background: #ef4444; color: #fff; }
+    .tier-A { background: #f59e0b; color: #0b0f19; }
+    .tier-B { background: #3b82f6; color: #fff; }
+    .tier-C { background: #475569; color: #e2e8f0; }
+    .tier-AI { background: #7c3aed; color: #fff; font-size: 0.75rem; }
+
+    .comp-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .tag-full3 { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .tag-drop1 { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .tag-prism { background: linear-gradient(90deg, rgba(168,85,247,0.3), rgba(56,189,248,0.3), rgba(245,158,11,0.3)); color: #f8fafc; border: 1px solid rgba(192,132,252,0.55); }
+    .tag-style { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+    .tag-solver { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .stat-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.2;
+    }
+    .stat-val { font-size: 0.92rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.68rem; color: var(--text-muted); }
+
+    /* Traits Row */
+    .traits-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .trait-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .trait-pill img { width: 15px; height: 15px; object-fit: contain; }
+    .t-style-1 { background: rgba(180, 83, 9, 0.22); border-color: rgba(180, 83, 9, 0.5); color: #fdba74; }
+    .t-style-3 { background: rgba(148, 163, 184, 0.2); border-color: rgba(203, 213, 225, 0.45); color: #e2e8f0; }
+    .t-style-4 { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.6); color: #fde68a; }
+    .t-style-5 { background: linear-gradient(135deg, rgba(168,85,247,0.32), rgba(56,189,248,0.32)); border-color: #c084fc; color: #fff; }
+    .t-style-0 { background: rgba(30, 41, 59, 0.7); border-color: var(--border); color: var(--text-dim); }
+    .trait-up {
+      font-size: 0.68rem;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+    }
+
+    /* Champions Row */
+    .champs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .champ-card {
+      width: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .champ-stars {
+      font-size: 0.68rem;
+      color: #fbbf24;
+      height: 13px;
+      line-height: 13px;
+      letter-spacing: -1px;
+    }
+    .champ-img-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 9px;
+      border: 2.5px solid var(--cost1);
+      overflow: hidden;
+      background: #0f172a;
+      position: relative;
+    }
+    .champ-img-box.c1 { border-color: var(--cost1); }
+    .champ-img-box.c2 { border-color: var(--cost2); }
+    .champ-img-box.c3 { border-color: var(--cost3); }
+    .champ-img-box.c4 { border-color: var(--cost4); }
+    .champ-img-box.c5 { border-color: var(--cost5); }
+    .champ-img-box.c7 { border-color: var(--cost7); }
+    .champ-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .champ-cost-tag {
+      position: absolute;
+      bottom: 1px;
+      right: 2px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+    .champ-swap-badge {
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      background: #059669;
+      color: #fff;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+    .champ-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 3px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+    .champ-items {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+      min-height: 18px;
+      justify-content: center;
+    }
+    .champ-items img {
+      width: 17px;
+      height: 17px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .champ-emb-tag {
+      margin-top: 2px;
+      font-size: 0.64rem;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      max-width: 68px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Footer Notes on Card */
+    .comp-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .emblem-assign-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .assign-chip {
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+    }
+    .assign-chip.used { border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .assign-chip.dropped { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; text-decoration: line-through; }
+
+    .swap-note {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    /* Empty / Loading states */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-elev);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty-state h3 { color: var(--text); margin-bottom: 6px; font-size: 1rem; }
+    .loader {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--border-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .slot { min-width: calc(33% - 7px); padding: 4px 6px; }
+      .slot-name { max-width: 64px; font-size: 0.74rem; }
+      .emblem-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+      .stats-strip { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">3徽</div>
+        <div>
+          <h1>聯盟戰棋 3 徽章局選陣協助器</h1>
+          <div class="subtitle">繁體中文 30 秒極速找陣 · 全吃 3 徽／棄 3 保 2／演算法自組變陣 · 自動同步最新賽季（S19 → S20+）</div>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="statusPill" class="pill"><span class="dot"></span> 正在連線抓取最新賽季數據…</span>
+        <span id="gamesPill" class="pill" style="display:none;"></span>
+        <button id="refreshBtn" class="btn" title="強制重新抓取最新改版數據">↻ 重新同步</button>
+      </div>
+    </header>
+
+    <!-- Sticky 3-Slot Emblem Dock -->
+    <section class="dock">
+      <div class="slots-wrap" id="slotsWrap">
+        <div class="slot" data-slot="0">① 點選第 1 個徽章</div>
+        <div class="slot" data-slot="1">② 點選第 2 個徽章</div>
+        <div class="slot" data-slot="2">③ 點選第 3 個徽章</div>
+      </div>
+      <div class="dock-controls">
+        <div class="seg" id="golemSeg" title="選擇徽章是掛在訓練魔像上，還是需要佔用棋子裝備欄">
+          <button data-mode="golem" class="active">🗿 訓練魔像（不佔裝）</button>
+          <button data-mode="item">🎒 裝備欄（需找人帶）</button>
+        </div>
+        <div class="seg" id="levelSeg" title="目標成型人口">
+          <button data-lv="8" class="active">8 等成型</button>
+          <button data-lv="9">9 等大成</button>
+        </div>
+        <button id="clearBtn" class="btn btn-danger">✕ 清空</button>
+      </div>
+    </section>
+
+    <!-- Emblem Picker -->
+    <section class="panel" id="pickerPanel">
+      <div class="picker-top">
+        <div class="picker-title">
+          <span>選擇本局開出的 3 個徽章</span>
+          <span style="font-size:0.75rem;color:var(--text-muted);font-weight:500;">（左鍵點選加入，重複點擊或再點上方格可取消；數字為當版即時平均名次）</span>
+        </div>
+        <div class="picker-filters">
+          <div class="seg" id="catSeg">
+            <button data-cat="all" class="active">全部</button>
+            <button data-cat="spatula">鍋鏟(種族)</button>
+            <button data-cat="pan">平底鍋(職業)</button>
+            <button data-cat="uncraft">不可合成</button>
+          </div>
+          <input id="searchInput" class="search-input" type="text" placeholder="搜尋中文/英文徽章…" />
+        </div>
+      </div>
+      <div id="emblemGrid" class="emblem-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-muted);">
+          <div class="loader"></div>
+          <div>正在自動偵測最新賽季與下載繁中羈絆資料…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Verdict Banner -->
+    <div id="verdictBox" class="verdict-box" style="display:none;"></div>
+
+    <!-- Results Section -->
+    <section id="resultsSection">
+      <div class="result-bar" id="resultBar" style="display:none;">
+        <div class="tabs" id="resultTabs">
+          <button class="tab-btn active" data-tab="best">🔥 綜合最強推薦 <span class="tab-count" id="cntBest">0</span></button>
+          <button class="tab-btn" data-tab="full3">✨ 3 徽全吃 <span class="tab-count" id="cntFull3">0</span></button>
+          <button class="tab-btn" data-tab="drop1">🎯 棄 3 保 2（高勝率） <span class="tab-count" id="cntDrop1">0</span></button>
+          <button class="tab-btn" data-tab="solver">🧪 演算法自組變陣 <span class="tab-count" id="cntSolver">0</span></button>
+        </div>
+        <div style="font-size:0.76rem;color:var(--text-muted);">
+          排序依據：即時陣容均名 + 實戰羈絆階梯躍升（稜鏡/金級加權）
+        </div>
+      </div>
+
+      <div id="compList" class="comp-list">
+        <div class="empty-state">
+          <h3>點選上方 1～3 個徽章，立刻算出本局最強陣容</h3>
+          <p style="font-size:0.84rem;">會自動同時評估「3 徽全吃」、「放棄最弱第 3 徽改玩 T0 強陣（棄 3 保 2）」以及「冷門組合演算法自組變陣」。</p>
+          <div id="presetRow" class="preset-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      本工具為純靜態零伺服器網頁，每次開啟自動向 Riot Data Dragon 與即時排位聚合端點同步最新賽季（S19 → S20 → S21+）繁中資料與百萬場對戰統計，免維護、無廣告、零金鑰。<br />
+      實戰提醒：3 徽章僅決定陣容上限，開局請務必一併檢核「散裝方向（物理/法術）」、「海克斯強度」與「全場是否多人搶牌」。
+    </footer>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  const CACHE_KEY = 'tft_3emblem_helper_cache_v2';
+  const CACHE_TTL_MS = 30 * 60 * 1000; // 30 分鐘軟快取，過期自動背景更新
+
+  const state = {
+    loading: true,
+    setKey: '',
+    setNum: '',
+    patchLabel: '',
+    updatedAt: null,
+    totalGames: 0,
+    ddVersion: '',
+    // Normalized dictionaries
+    unitsByApi: {},      // apiName -> { apiName, name, cost, traits, traitApiNames, role, iconUrl }
+    shopUnits: [],       // Clean playable shop units for solver
+    traitsByApi: {},     // apiName -> { apiName, name, type, effects:[{minUnits, style}], isStarScaled, iconUrl, unitsCount }
+    emblems: [],         // [{ apiName, name, traitApi, traitName, category, comp, iconUrl, fallbackIconUrl, stats:{avg,top4,win,games} }]
+    emblemByApi: {},
+    itemsByApi: {},      // apiName -> { name, iconUrl }
+    traitStats: {},      // `${traitApi}_${tierIdx}` -> { avg, top4, win, games }
+    comps: [],           // Live Meta Comps with stats, units, builds, stars, levelling
+    // UI state
+    selected: [],        // Array of emblem apiNames (max 3; supports duplicates)
+    mode: 'golem',       // 'golem' | 'item'
+    targetLevel: 8,      // 8 | 9
+    category: 'all',     // 'all' | 'spatula' | 'pan' | 'uncraft'
+    search: '',
+    activeTab: 'best',   // 'best' | 'full3' | 'drop1' | 'solver'
+    lastResults: { best: [], full3: [], drop1: [], solver: [] }
+  };
+
+  // ---------- Utility helpers ----------
+  function calcPlaceStats(placesArr) {
+    if (!Array.isArray(placesArr) || placesArr.length < 8) return null;
+    const p = placesArr.slice(0, 8);
+    let total = 0, weighted = 0, top4 = 0;
+    for (let i = 0; i < 8; i++) {
+      const c = Number(p[i]) || 0;
+      total += c;
+      weighted += c * (i + 1);
+      if (i < 4) top4 += c;
+    }
+    if (total <= 0) return null;
+    return {
+      games: total,
+      avg: weighted / total,
+      top4: (top4 / total) * 100,
+      win: ((Number(p[0]) || 0) / total) * 100
+    };
+  }
+
+  function avgClass(avg) {
+    if (avg == null) return '';
+    if (avg <= 3.95) return 'avg-good';
+    if (avg <= 4.35) return 'avg-mid';
+    return 'avg-weak';
+  }
+
+  function tierFromAvg(avg) {
+    if (avg <= 4.18) return 'S';
+    if (avg <= 4.40) return 'A';
+    if (avg <= 4.60) return 'B';
+    return 'C';
+  }
+
+  function fmtNum(n) {
+    if (!n) return '0';
+    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+    if (n >= 10000) return (n / 10000).toFixed(1) + '萬';
+    return n.toLocaleString('zh-TW');
+  }
+
+  function cleanEffects(rawTrait) {
+    const raw = rawTrait.effects || [];
+    const desc = (rawTrait.desc || '') + ' ' + raw.map(e => e.desc || '').join(' ');
+    const isStarScaled = /icon\.Star|總星等|星等/i.test(desc);
+
+    const byMin = new Map();
+    for (const e of raw) {
+      const m = Number(e.minUnits);
+      if (!Number.isFinite(m) || m <= 0) continue;
+      const st = Number(e.style) || 1;
+      if (!byMin.has(m) || st > byMin.get(m).style) {
+        byMin.set(m, { minUnits: m, style: st });
+      }
+    }
+    let arr = Array.from(byMin.values()).sort((a, b) => a.minUnits - b.minUnits);
+
+    // Fallback for traits whose CDragon/lookup effects only have placeholder minUnits=0 (e.g. OceanSong19)
+    if (arr.length === 0) {
+      const uCount = (rawTrait.units || []).length;
+      if (uCount >= 6) {
+        arr = [{ minUnits: 2, style: 1 }, { minUnits: 4, style: 3 }, { minUnits: 6, style: 4 }];
+      } else if (uCount >= 2) {
+        arr = [{ minUnits: 2, style: 1 }, { minUnits: Math.min(4, uCount), style: 4 }];
+      }
+    }
+
+    // For star-scaled traits (like Set 19 K/DA where minUnits are total star levels 3/5/7/10/13/15/21),
+    // convert star thresholds into approximate unit+emblem counts (assuming avg ~1.8★ per unit, emblem = +2★)
+    if (isStarScaled && arr.length > 0 && arr[arr.length - 1].minUnits > 12) {
+      const mapped = [];
+      const seenU = new Set();
+      for (const bp of arr) {
+        const approxUnits = Math.max(2, Math.round(bp.minUnits / 2.0));
+        if (!seenU.has(approxUnits)) {
+          seenU.add(approxUnits);
+          mapped.push({ minUnits: approxUnits, style: bp.style, rawMin: bp.minUnits });
+        }
+      }
+      arr = mapped;
+    }
+
+    return { effects: arr, isStarScaled };
+  }
+
+  function getTraitTier(traitObj, count) {
+    if (!traitObj || !traitObj.effects || count <= 0) return { tierIdx: 0, style: 0, minUnits: 0, nextMin: null };
+    let tierIdx = 0;
+    let style = 0;
+    let minUnits = 0;
+    let nextMin = null;
+    for (let i = 0; i < traitObj.effects.length; i++) {
+      const bp = traitObj.effects[i];
+      if (count >= bp.minUnits) {
+        tierIdx = i + 1;
+        style = bp.style;
+        minUnits = bp.minUnits;
+      } else if (nextMin === null) {
+        nextMin = bp.minUnits;
+      }
+    }
+    return { tierIdx, style, minUnits, nextMin };
+  }
+
+  function parseLevelling(lv) {
+    if (!lv) return '';
+    const map = {
+      'Fast 8': '速 8',
+      'Fast 9': '速 9',
+      'Slow Roll 6': '6等慢D',
+      'Slow Roll 7': '7等慢D',
+      'Slow Roll 5': '5等慢D',
+      'Standard': '常規營運',
+      'lvl 6': '6等賭狗',
+      'lvl 7': '7等賭狗',
+      'lvl 8': '8等營運',
+      'lvl 9': '9等大成'
+    };
+    return map[lv] || lv;
+  }
+
+  // ---------- Live Auto-Updating Data Pipeline ----------
+  async function fetchJson(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+    return res.json();
+  }
+
+  async function loadAllData(forceRefresh = false) {
+    setStatus('正在連線同步最新賽季與對戰數據…', false);
+    document.getElementById('refreshBtn').disabled = true;
+
+    try {
+      // Check localStorage cache first for instant startup
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && cached.savedAt && (Date.now() - cached.savedAt < CACHE_TTL_MS)) {
+              hydrateFromPayload(cached.payload);
+              renderAll();
+              document.getElementById('refreshBtn').disabled = false;
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 1. Parallel fetch live MetaTFT endpoints + Riot Data Dragon versions
+      const [compsDataRes, compsStatsRes, itemStatsRes, traitStatsRes, ddVersions] = await Promise.all([
+        fetchJson('https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100'),
+        fetchJson('https://api-hc.metatft.com/tft-comps-api/comps_stats?queue=1100&patch=current'),
+        fetchJson('https://api-hc.metatft.com/tft-stat-api/items?queue=1100'),
+        fetchJson('https://api-hc.metatft.com/tft-stat-api/traits?queue=1100'),
+        fetchJson('https://ddragon.leagueoflegends.com/api/versions.json')
+      ]);
+
+      const ddVer = ddVersions[0];
+      const liveSetKey = compsDataRes?.results?.data?.tft_set || compsStatsRes?.tft_set || 'TFTSet19';
+
+      // 2. Parallel fetch exact zh_tw lookup for the LIVE Set + Riot Data Dragon zh_TW icon maps
+      const [lookupRes, ddChampsRes, ddTraitsRes, ddItemsRes] = await Promise.all([
+        fetchLookupWithFallback(liveSetKey),
+        fetchJson(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/zh_TW/tft-champion.json`),
+        fetchJson(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/zh_TW/tft-trait.json`),
+        fetchJson(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/zh_TW/tft-item.json`)
+      ]);
+
+      const payload = {
+        liveSetKey,
+        ddVer,
+        compsDataRes,
+        compsStatsRes,
+        itemStatsRes,
+        traitStatsRes,
+        lookupRes,
+        ddChamps: ddChampsRes.data || {},
+        ddTraits: ddTraitsRes.data || {},
+        ddItems: ddItemsRes.data || {}
+      };
+
+      // Save slimmed payload to cache (skip huge unused fields)
+      try {
+        const slimPayload = {
+          liveSetKey,
+          ddVer,
+          compsDataRes: {
+            results: {
+              data: {
+                tft_set: compsDataRes?.results?.data?.tft_set,
+                cluster_details: Object.fromEntries(
+                  Object.entries(compsDataRes?.results?.data?.cluster_details || {}).map(([k, v]) => {
+                    const { centroid, ...rest } = v;
+                    return [k, rest];
+                  })
+                )
+              }
+            }
+          },
+          compsStatsRes,
+          itemStatsRes,
+          traitStatsRes,
+          lookupRes: {
+            _metadata: lookupRes._metadata,
+            units: (lookupRes.units || []).filter(u => u.cost >= 1 && u.traits && u.traits.length > 0),
+            traits: lookupRes.traits || [],
+            items: (lookupRes.items || []).filter(it =>
+              /Emblem|徽章|紋章/i.test((it.apiName || '') + (it.name || '')) ||
+              (it.apiName && ddItemsRes.data && ddItemsRes.data[it.apiName])
+            )
+          },
+          ddChamps: ddChampsRes.data || {},
+          ddTraits: ddTraitsRes.data || {},
+          ddItems: ddItemsRes.data || {}
+        };
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload: slimPayload }));
+      } catch (_) {}
+
+      hydrateFromPayload(payload);
+      renderAll();
+    } catch (err) {
+      console.error(err);
+      setStatus('連線失敗：' + err.message + '（請點重新同步）', false);
+      document.getElementById('emblemGrid').innerHTML =
+        `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#fda4af;">
+          無法載入最新數據（${err.message}）。請確認網路連線正常後點右上角「重新同步」。
+        </div>`;
+    } finally {
+      document.getElementById('refreshBtn').disabled = false;
+    }
+  }
+
+  async function fetchLookupWithFallback(liveSetKey) {
+    try {
+      return await fetchJson(`https://data.metatft.com/lookups/${liveSetKey}_latest_zh_tw.json`);
+    } catch (e1) {
+      // Fallback: try latest_zh_tw or CommunityDragon
+      try {
+        return await fetchJson('https://data.metatft.com/lookups/latest_zh_tw.json');
+      } catch (e2) {
+        const cd = await fetchJson('https://raw.communitydragon.org/latest/cdragon/tft/zh_tw.json');
+        const nums = Object.keys(cd.sets || {}).map(Number).filter(Number.isFinite);
+        const maxSet = String(Math.max(...nums));
+        const s = cd.sets[maxSet];
+        return {
+          _metadata: { set: 'TFTSet' + maxSet, setName: 'Set ' + maxSet },
+          units: s.champions || [],
+          traits: s.traits || [],
+          items: cd.items || []
+        };
+      }
+    }
+  }
+
+  function hydrateFromPayload(p) {
+    const ddBase = `https://ddragon.leagueoflegends.com/cdn/${p.ddVer}/img`;
+    state.ddVersion = p.ddVer;
+    state.setKey = p.liveSetKey;
+    const setMatch = String(p.liveSetKey).match(/(\d+)/);
+    state.setNum = setMatch ? setMatch[1] : '?';
+
+    // Patch label
+    const rp = p.compsStatsRes?.resolved_patch;
+    if (rp && rp.patch) {
+      state.patchLabel = `Patch ${rp.patch}${rp.b_patch_version || ''}`;
+    } else {
+      state.patchLabel = `v${p.ddVer}`;
+    }
+    state.updatedAt = p.compsStatsRes?.updated ? new Date(p.compsStatsRes.updated) : new Date();
+
+    // Trait stats lookup
+    state.traitStats = {};
+    for (const row of (p.traitStatsRes?.results || [])) {
+      const st = calcPlaceStats(row.places);
+      if (st && row.trait) state.traitStats[row.trait] = st;
+    }
+
+    // Item stats lookup
+    const itemStatsMap = {};
+    for (const row of (p.itemStatsRes?.results || [])) {
+      const st = calcPlaceStats(row.places);
+      if (st && row.itemName) itemStatsMap[row.itemName] = st;
+    }
+
+    // Items (for carry build icons)
+    state.itemsByApi = {};
+    for (const [api, obj] of Object.entries(p.ddItems || {})) {
+      const imgFile = obj.image?.full;
+      state.itemsByApi[api] = {
+        apiName: api,
+        name: obj.name || api,
+        iconUrl: imgFile ? `${ddBase}/tft-item/${imgFile}` : ''
+      };
+    }
+
+    // Traits
+    state.traitsByApi = {};
+    const traitNameToApi = {};
+    for (const t of (p.lookupRes?.traits || [])) {
+      const api = t.apiName;
+      if (!api) continue;
+      const { effects, isStarScaled } = cleanEffects(t);
+      const ddT = p.ddTraits[api];
+      const iconUrl = ddT?.image?.full ? `${ddBase}/tft-trait/${ddT.image.full}` : '';
+      const name = ddT?.name || t.name || api;
+      const obj = {
+        apiName: api,
+        name,
+        type: t.type || null,
+        effects,
+        isStarScaled,
+        unitsCount: (t.units || []).length,
+        iconUrl
+      };
+      state.traitsByApi[api] = obj;
+      if (!traitNameToApi[name]) traitNameToApi[name] = api;
+    }
+
+    // Units
+    state.unitsByApi = {};
+    const seenShopKey = new Set();
+    const shopUnits = [];
+    for (const u of (p.lookupRes?.units || [])) {
+      if (!u.apiName || !u.cost || u.cost < 1 || !u.traits || u.traits.length === 0) continue;
+      const ddU = p.ddChamps[u.apiName];
+      const iconFile = ddU?.image?.icon || ddU?.image?.full;
+      const iconUrl = iconFile ? `${ddBase}/tft-champion/${iconFile}` : '';
+      const traitApis = (u.traitApiNames && u.traitApiNames.length)
+        ? u.traitApiNames
+        : u.traits.map(tn => traitNameToApi[tn]).filter(Boolean);
+      const unitObj = {
+        apiName: u.apiName,
+        name: ddU?.name || u.name || u.apiName,
+        cost: Number(u.cost),
+        traits: u.traits,
+        traitApis,
+        role: u.role || '',
+        isTank: /Tank|Fighter/i.test(u.role || ''),
+        iconUrl,
+        inDDragon: Boolean(ddU)
+      };
+      state.unitsByApi[u.apiName] = unitObj;
+
+      // Filter out duplicate alternate-form units (keep official DDragon shop units)
+      if (ddU && !/Cougar|Clone|Summon|Dummy|Golem/i.test(u.apiName)) {
+        const dedupKey = unitObj.name + '|' + unitObj.traitApis.slice().sort().join(',');
+        if (!seenShopKey.has(dedupKey)) {
+          seenShopKey.add(dedupKey);
+          shopUnits.push(unitObj);
+        }
+      }
+    }
+    state.shopUnits = shopUnits;
+
+    // Emblems
+    const rawItems = p.lookupRes?.items || [];
+    const emblems = [];
+    const seenTraitEmb = new Set();
+    for (const it of rawItems) {
+      const api = it.apiName || '';
+      const name = it.name || '';
+      if (!/Emblem|徽章|紋章/i.test(api + name)) continue;
+      if (/Random|Phantom|Dummy|Tome|Armory/i.test(api)) continue;
+
+      let assocTrait = (it.associatedTraits && it.associatedTraits[0]) || null;
+      if (!assocTrait) {
+        // Fallback match by stripping 徽章/紋章
+        const cleanName = name.replace(/徽章|紋章/g, '').trim();
+        assocTrait = traitNameToApi[cleanName] || null;
+      }
+      if (!assocTrait || !state.traitsByApi[assocTrait]) continue;
+      if (seenTraitEmb.has(assocTrait)) continue;
+      seenTraitEmb.add(assocTrait);
+
+      const traitObj = state.traitsByApi[assocTrait];
+      const comp = it.composition || [];
+      let category = 'uncraft';
+      if (comp.some(c => /Spatula/i.test(c))) category = 'spatula';
+      else if (comp.some(c => /FryingPan/i.test(c))) category = 'pan';
+
+      const ddI = p.ddItems[api];
+      const directImg = ddI?.image?.full && !/CHANGEME/i.test(ddI.image.full)
+        ? `${ddBase}/tft-item/${ddI.image.full}`
+        : '';
+      const fallbackTraitImg = traitObj.iconUrl || '';
+
+      const embObj = {
+        apiName: api,
+        name: (ddI?.name || name || (traitObj.name + '徽章')).replace(/徽章$/, ''),
+        fullName: ddI?.name || name || (traitObj.name + '徽章'),
+        traitApi: assocTrait,
+        traitName: traitObj.name,
+        category,
+        comp,
+        iconUrl: directImg || fallbackTraitImg,
+        isTraitFallback: !directImg,
+        fallbackIconUrl: fallbackTraitImg,
+        stats: itemStatsMap[api] || null
+      };
+      emblems.push(embObj);
+    }
+
+    // Sort emblems: best avg placement first (so strong emblems are immediately easy to spot), then name
+    emblems.sort((a, b) => {
+      const aa = a.stats ? a.stats.avg : 9;
+      const bb = b.stats ? b.stats.avg : 9;
+      return aa - bb || a.name.localeCompare(b.name, 'zh-Hant');
+    });
+    state.emblems = emblems;
+    state.emblemByApi = Object.fromEntries(emblems.map(e => [e.apiName, e]));
+
+    // Live Meta Comps
+    const statsByCluster = {};
+    state.totalGames = 0;
+    for (const row of (p.compsStatsRes?.results || [])) {
+      if (row.cluster === '' && Array.isArray(row.places)) {
+        state.totalGames = row.places[0] || 0;
+        continue;
+      }
+      const st = calcPlaceStats(row.places);
+      if (st) statsByCluster[String(row.cluster)] = st;
+    }
+
+    const clusters = p.compsDataRes?.results?.data?.cluster_details || {};
+    const comps = [];
+    for (const [cid, c] of Object.entries(clusters)) {
+      const unitApis = (c.units_string || '').split(',').map(s => s.trim()).filter(u => state.unitsByApi[u]);
+      if (unitApis.length < 5) continue;
+      const st = statsByCluster[String(cid)] || (c.overall ? {
+        games: c.overall.count || 0,
+        avg: c.overall.avg || 4.5,
+        top4: 50,
+        win: 12
+      } : null);
+      if (!st || st.games < 150) continue;
+
+      // Build zh_TW comp name from c.name array
+      let zhTitleParts = [];
+      for (const n of (c.name || [])) {
+        if (n.type === 'trait' && state.traitsByApi[n.name]) {
+          zhTitleParts.push(state.traitsByApi[n.name].name);
+        } else if (n.type === 'unit' && state.unitsByApi[n.name]) {
+          zhTitleParts.push(state.unitsByApi[n.name].name);
+        }
+      }
+      const zhName = zhTitleParts.length
+        ? zhTitleParts.slice(0, 2).join(' ')
+        : unitApis.slice(0, 2).map(u => state.unitsByApi[u].name).join(' ');
+
+      // Top carry builds (map unit -> top 3 item apiNames)
+      const buildsByUnit = {};
+      for (const b of (c.builds || [])) {
+        if (b.unit && Array.isArray(b.buildName) && !buildsByUnit[b.unit]) {
+          buildsByUnit[b.unit] = b.buildName.slice(0, 3);
+        }
+      }
+
+      // 3-star targets (top 2 most relevant units in cluster units)
+      const starSet = new Set(
+        (c.stars || []).filter(u => unitApis.includes(u) && state.unitsByApi[u].cost <= 3).slice(0, 2)
+      );
+
+      comps.push({
+        id: cid,
+        name: zhName,
+        unitApis,
+        stats: st,
+        tier: tierFromAvg(st.avg),
+        levelling: parseLevelling(c.levelling),
+        buildsByUnit,
+        starSet
+      });
+    }
+    state.comps = comps;
+    state.loading = false;
+
+    const timeStr = state.updatedAt
+      ? state.updatedAt.toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : '';
+    setStatus(`Set ${state.setNum} · ${state.patchLabel} · 自動同步完成（${timeStr}）`, true);
+    const gp = document.getElementById('gamesPill');
+    gp.style.display = 'inline-flex';
+    gp.textContent = `即時統計 ${fmtNum(state.totalGames)} 場 · ${state.comps.length} 套主流陣容`;
+  }
+
+  function setStatus(msg, isLive) {
+    const el = document.getElementById('statusPill');
+    el.className = 'pill' + (isLive ? ' live' : '');
+    el.innerHTML = `<span class="dot"></span> ${msg}`;
+  }
+
+  // ---------- Core Recommendation & Scoring Engine ----------
+  function countBoardTraits(unitApis, extraTraitApis) {
+    const counts = {};
+    for (const uApi of unitApis) {
+      const u = state.unitsByApi[uApi];
+      if (!u) continue;
+      for (const tApi of u.traitApis) {
+        counts[tApi] = (counts[tApi] || 0) + 1;
+      }
+    }
+    for (const tApi of extraTraitApis) {
+      counts[tApi] = (counts[tApi] || 0) + 1;
+    }
+    return counts;
+  }
+
+  // Evaluate a single comp with a given set of emblems (plus optional 1-unit smart flex swap)
+  function evaluateCompWithEmblems(comp, selectedEmblemApis) {
+    const emblemObjs = selectedEmblemApis.map(api => state.emblemByApi[api]).filter(Boolean);
+    const emblemTraits = emblemObjs.map(e => e.traitApi);
+
+    const baseCounts = countBoardTraits(comp.unitApis, []);
+    let finalUnits = comp.unitApis.slice();
+    let swapInfo = null;
+
+    // If targetLevel === 9 and comp has 8 units, or if swapping 1 low-value bot unlocks a dead emblem or upgrades a major breakpoint
+    function scoreBoard(unitsArr) {
+      const bCounts = countBoardTraits(unitsArr, []);
+      const fullCounts = countBoardTraits(unitsArr, emblemTraits);
+
+      // Assign emblems (if item mode, find eligible holders on board who don't naturally have that trait)
+      const assignments = [];
+      const holderLoad = {};
+      let usedCount = 0;
+      let breakpointJumpScore = 0;
+      let prismaticHit = false;
+      let goldHit = false;
+      const upgradedTraits = {};
+
+      for (const emb of emblemObjs) {
+        const tApi = emb.traitApi;
+        const tObj = state.traitsByApi[tApi];
+        const bTier = getTraitTier(tObj, bCounts[tApi] || 0);
+        const fTier = getTraitTier(tObj, fullCounts[tApi] || 0);
+
+        // Eligible holder check (for item mode)
+        let holderApi = null;
+        if (state.mode === 'item') {
+          const candidates = unitsArr
+            .map(api => state.unitsByApi[api])
+            .filter(u => u && !u.traitApis.includes(tApi) && (holderLoad[u.apiName] || 0) < 2)
+            .sort((a, b) => {
+              // Spread emblems across different holders first, then prefer non-carry mid-high cost units
+              const loadDiff = (holderLoad[a.apiName] || 0) - (holderLoad[b.apiName] || 0);
+              if (loadDiff !== 0) return loadDiff;
+              const aCarry = comp.buildsByUnit[a.apiName] ? 1 : 0;
+              const bCarry = comp.buildsByUnit[b.apiName] ? 1 : 0;
+              if (aCarry !== bCarry) return aCarry - bCarry;
+              return b.cost - a.cost;
+            });
+          if (candidates.length > 0) {
+            holderApi = candidates[0].apiName;
+            holderLoad[holderApi] = (holderLoad[holderApi] || 0) + 1;
+          }
+        }
+
+        const canPlace = state.mode === 'golem' || holderApi !== null;
+        const isActive = canPlace && fTier.tierIdx > 0;
+        const didUpgrade = canPlace && fTier.tierIdx > bTier.tierIdx;
+
+        let delta = 0;
+        if (didUpgrade) {
+          // Use REAL live trait tier placement jump from MetaTFT trait stats!
+          const bStat = bTier.tierIdx > 0 ? state.traitStats[`${tApi}_${bTier.tierIdx}`] : null;
+          const fStat = state.traitStats[`${tApi}_${fTier.tierIdx}`];
+          if (bStat && fStat && bStat.games > 200 && fStat.games > 100) {
+            delta = Math.max(0.16, Math.min(1.35, bStat.avg - fStat.avg));
+          } else {
+            // Structural fallback weighted by nonlinear style tier
+            delta = fTier.style >= 5 ? 1.15 : fTier.style >= 4 ? 0.62 : fTier.style >= 3 ? 0.36 : 0.22;
+          }
+          // Extra nonlinear prismatic/gold excitement bonus
+          if (fTier.style >= 5) { delta += 0.35; prismaticHit = true; }
+          else if (fTier.style >= 4) { delta += 0.14; goldHit = true; }
+          upgradedTraits[tApi] = { from: bCounts[tApi] || 0, to: fullCounts[tApi] || 0, style: fTier.style };
+        } else if (isActive) {
+          // Trait is active on board (e.g. allows dropping a trait bot or enables 1-away flex)
+          delta = 0.08;
+        }
+
+        // Factor in emblem's own live placement strength
+        if (isActive && emb.stats) {
+          const embStrengthBonus = Math.max(-0.12, Math.min(0.28, (4.30 - emb.stats.avg) * 0.32));
+          delta += embStrengthBonus;
+        }
+
+        if (isActive) {
+          usedCount++;
+          breakpointJumpScore += delta;
+        }
+
+        assignments.push({
+          emblem: emb,
+          used: isActive,
+          upgraded: didUpgrade,
+          holderApi,
+          traitCount: fullCounts[tApi] || 0,
+          tierStyle: fTier.style
+        });
+      }
+
+      // Compute realistic estimated placement with diminishing returns (avoids overly optimistic linear stacking)
+      const effectiveLift = 1.05 * (1 - Math.exp(-Math.max(0, breakpointJumpScore) / 1.15));
+      const estAvg = Math.max(2.95, comp.stats.avg - effectiveLift);
+      return {
+        fullCounts,
+        assignments,
+        usedCount,
+        breakpointJumpScore,
+        prismaticHit,
+        goldHit,
+        upgradedTraits,
+        estAvg
+      };
+    }
+
+    let evalRes = scoreBoard(finalUnits);
+    const nativeUsedCount = evalRes.usedCount;
+
+    // Smart 1-unit flex optimization:
+    // - If targetLevel > finalUnits.length (e.g. Lv9 on an 8-unit board), try adding 1 best flex unit from shopUnits
+    // - If an emblem is dead, only suggest a 1-unit swap if it brings a meaningful real upgrade (not forcing a 1-cost bot for a tiny bronze splash)
+    const deadEmblemTraits = evalRes.assignments.filter(a => !a.used).map(a => a.emblem.traitApi);
+    if (state.targetLevel > finalUnits.length || deadEmblemTraits.length > 0) {
+      let bestCandidate = null;
+      let bestEst = evalRes.estAvg;
+      let bestUsed = evalRes.usedCount;
+
+      const curSet = new Set(finalUnits);
+      const maxCost = state.targetLevel >= 9 ? 7 : 5;
+      const usefulUnits = state.shopUnits.filter(u =>
+        !curSet.has(u.apiName) &&
+        u.cost <= maxCost &&
+        u.traitApis.some(t => emblemTraits.includes(t))
+      );
+
+      if (state.targetLevel > finalUnits.length) {
+        for (const cand of usefulUnits) {
+          const trial = finalUnits.concat([cand.apiName]);
+          const r = scoreBoard(trial);
+          if (r.estAvg < bestEst - 0.12 || (r.usedCount > bestUsed && r.estAvg < bestEst - 0.05)) {
+            bestUsed = r.usedCount;
+            bestEst = r.estAvg;
+            bestCandidate = { units: trial, res: r, info: { type: 'add', inUnit: cand } };
+          }
+        }
+      } else if (deadEmblemTraits.length > 0) {
+        const removable = finalUnits
+          .map(api => state.unitsByApi[api])
+          .filter(u => u && u.cost <= 3 && !comp.starSet.has(u.apiName) && !comp.buildsByUnit[u.apiName])
+          .sort((a, b) => a.cost - b.cost)
+          .slice(0, 2);
+
+        for (const outU of removable) {
+          for (const cand of usefulUnits) {
+            if (cand.cost > 5 || cand.cost < 3) continue; // Only swap in real 3-5 cost flex units, never 1-2 cost trait bots
+            const trial = finalUnits.filter(x => x !== outU.apiName).concat([cand.apiName]);
+            const r = scoreBoard(trial);
+            // Apply 0.22 swap disruption penalty: only adopt if swap clearly upgrades strength
+            const penalizedEst = r.estAvg + 0.22;
+            if (r.usedCount > bestUsed && penalizedEst < evalRes.estAvg - 0.06) {
+              bestUsed = r.usedCount;
+              bestEst = penalizedEst;
+              bestCandidate = { units: trial, res: { ...r, estAvg: penalizedEst }, info: { type: 'swap', outUnit: outU, inUnit: cand } };
+            }
+          }
+        }
+      }
+
+      if (bestCandidate) {
+        finalUnits = bestCandidate.units;
+        evalRes = bestCandidate.res;
+        swapInfo = bestCandidate.info;
+      }
+    }
+
+    // Build active trait badges sorted by style desc, count desc
+    const activeTraits = [];
+    for (const [tApi, cnt] of Object.entries(evalRes.fullCounts)) {
+      const tObj = state.traitsByApi[tApi];
+      if (!tObj) continue;
+      const tier = getTraitTier(tObj, cnt);
+      if (tier.tierIdx > 0) {
+        activeTraits.push({
+          apiName: tApi,
+          name: tObj.name,
+          count: cnt,
+          style: tier.style,
+          iconUrl: tObj.iconUrl,
+          upgraded: Boolean(evalRes.upgradedTraits[tApi]),
+          upgradeInfo: evalRes.upgradedTraits[tApi] || null
+        });
+      }
+    }
+    activeTraits.sort((a, b) => (b.upgraded - a.upgraded) || (b.style - a.style) || (b.count - a.count));
+
+    return {
+      source: 'meta',
+      comp,
+      units: finalUnits,
+      swapInfo,
+      estAvg: evalRes.estAvg,
+      baseAvg: comp.stats.avg,
+      top4: comp.stats.top4,
+      win: comp.stats.win,
+      games: comp.stats.games,
+      tier: tierFromAvg(evalRes.estAvg),
+      usedCount: evalRes.usedCount,
+      nativeUsedCount,
+      totalSelected: emblemObjs.length,
+      assignments: evalRes.assignments,
+      prismaticHit: evalRes.prismaticHit,
+      goldHit: evalRes.goldHit,
+      activeTraits
+    };
+  }
+
+  // ---------- Layer 2: Instant In-Browser Combinatorial Board Solver ----------
+  function runCombinatorialSolver(selectedEmblemApis, targetLevel) {
+    const emblemObjs = selectedEmblemApis.map(api => state.emblemByApi[api]).filter(Boolean);
+    if (emblemObjs.length === 0 || state.shopUnits.length < targetLevel) return [];
+
+    const emblemTraits = emblemObjs.map(e => e.traitApi);
+    const maxCost = targetLevel >= 9 ? 7 : 5;
+    const pool = state.shopUnits.filter(u => u.cost <= maxCost);
+
+    function scoreCustomBoard(unitsArr) {
+      const counts = countBoardTraits(unitsArr, emblemTraits);
+      let score = 0;
+      let usedEmb = 0;
+      let prismaticHit = false;
+      let goldHit = false;
+      let activeTraitCount = 0;
+      let tankCount = 0;
+      let carryPower = 0;
+
+      for (const uApi of unitsArr) {
+        const u = state.unitsByApi[uApi];
+        if (!u) continue;
+        if (u.isTank) tankCount++;
+        // Favor realistic high-cost carries (4-cost & 5-cost) over 1-cost trait bots
+        carryPower += u.cost === 1 ? 0.5 : u.cost === 2 ? 1.1 : u.cost === 3 ? 2.0 : u.cost === 4 ? 3.8 : u.cost === 5 ? 5.2 : 6.0;
+      }
+
+      // Score traits using live MetaTFT trait tier stats when available
+      for (const [tApi, cnt] of Object.entries(counts)) {
+        const tObj = state.traitsByApi[tApi];
+        if (!tObj) continue;
+        const tier = getTraitTier(tObj, cnt);
+        if (tier.tierIdx > 0) {
+          activeTraitCount++;
+          const st = state.traitStats[`${tApi}_${tier.tierIdx}`];
+          const statLift = st && st.games > 150 ? Math.max(0.5, (4.75 - st.avg) * 4.2) : 1.0;
+          const styleWeight = tier.style >= 5 ? 18 : tier.style >= 4 ? 9.5 : tier.style >= 3 ? 5.0 : 2.5;
+          score += styleWeight + statLift;
+          if (emblemTraits.includes(tApi)) {
+            if (tier.style >= 5) { score += 16; prismaticHit = true; }
+            else if (tier.style >= 4) { score += 7; goldHit = true; }
+          }
+          // Penalize wasted excess units above active tier
+          const excess = cnt - tier.minUnits;
+          if (excess > 0) score -= excess * 0.65;
+        } else {
+          // Dead trait penalty
+          score -= 0.45 * cnt;
+        }
+      }
+
+      // Strong requirement to activate selected emblems
+      for (const tApi of emblemTraits) {
+        const tier = getTraitTier(state.traitsByApi[tApi], counts[tApi] || 0);
+        if (tier.tierIdx > 0) {
+          usedEmb++;
+          score += 7.5;
+        } else {
+          score -= 9.0;
+        }
+      }
+
+      // Role balance (need at least 2-3 tanks)
+      const tankPenalty = tankCount < 2 ? -6.0 : tankCount > 5 ? -2.5 : 2.5;
+      score += carryPower * 0.55 + tankPenalty + activeTraitCount * 0.6;
+
+      return { score, usedEmb, prismaticHit, goldHit, counts };
+    }
+
+    // Generate diverse anchor seeds (bridge units sharing >=2 emblem traits, plus top 4/5-cost units for each emblem trait)
+    const bridges = pool.filter(u => {
+      const m = u.traitApis.filter(t => emblemTraits.includes(t)).length;
+      return m >= 2;
+    }).sort((a, b) => b.cost - a.cost);
+
+    const anchors = [];
+    for (const tApi of new Set(emblemTraits)) {
+      const topCarries = pool
+        .filter(u => u.traitApis.includes(tApi))
+        .sort((a, b) => b.cost - a.cost)
+        .slice(0, 3);
+      for (const c of topCarries) anchors.push([c.apiName]);
+    }
+    if (bridges.length > 0) {
+      anchors.unshift(bridges.slice(0, 2).map(u => u.apiName));
+    }
+
+    const candidates = [];
+    const maxSeeds = Math.min(10, anchors.length);
+
+    for (let s = 0; s < maxSeeds; s++) {
+      let board = anchors[s].slice();
+      const inBoard = new Set(board);
+
+      // Greedy fill to targetLevel
+      while (board.length < targetLevel) {
+        let bestU = null;
+        let bestSc = -1e9;
+        for (const u of pool) {
+          if (inBoard.has(u.apiName)) continue;
+          board.push(u.apiName);
+          const sc = scoreCustomBoard(board).score;
+          board.pop();
+          if (sc > bestSc) {
+            bestSc = sc;
+            bestU = u.apiName;
+          }
+        }
+        if (!bestU) break;
+        board.push(bestU);
+        inBoard.add(bestU);
+      }
+
+      // 1-swap hill climbing refinement (2 passes)
+      let curRes = scoreCustomBoard(board);
+      for (let pass = 0; pass < 2; pass++) {
+        let improved = false;
+        for (let i = 0; i < board.length; i++) {
+          const orig = board[i];
+          inBoard.delete(orig);
+          let bestSwap = orig;
+          let bestSc = curRes.score;
+          for (const u of pool) {
+            if (inBoard.has(u.apiName)) continue;
+            board[i] = u.apiName;
+            const sc = scoreCustomBoard(board).score;
+            if (sc > bestSc + 0.05) {
+              bestSc = sc;
+              bestSwap = u.apiName;
+              improved = true;
+            }
+          }
+          board[i] = bestSwap;
+          inBoard.add(bestSwap);
+          if (bestSwap !== orig) curRes = scoreCustomBoard(board);
+        }
+        if (!improved) break;
+      }
+
+      candidates.push({ board: board.slice(), res: curRes });
+    }
+
+    candidates.sort((a, b) => b.res.score - a.res.score);
+
+    // Deduplicate boards (Jaccard similarity < 0.72) and keep top 4
+    const unique = [];
+    for (const cand of candidates) {
+      const setA = new Set(cand.board);
+      const dup = unique.some(u => {
+        let inter = 0;
+        for (const x of u.board) if (setA.has(x)) inter++;
+        return inter / (setA.size + u.board.length - inter) >= 0.72;
+      });
+      if (!dup) unique.push(cand);
+      if (unique.length >= 4) break;
+    }
+
+    return unique.map((item, idx) => {
+      const unitsSorted = item.board.slice().sort((a, b) => (state.unitsByApi[b]?.cost || 0) - (state.unitsByApi[a]?.cost || 0));
+      const counts = item.res.counts;
+      const bCounts = countBoardTraits(unitsSorted, []);
+      const activeTraits = [];
+      for (const [tApi, cnt] of Object.entries(counts)) {
+        const tObj = state.traitsByApi[tApi];
+        if (!tObj) continue;
+        const tier = getTraitTier(tObj, cnt);
+        if (tier.tierIdx > 0) {
+          const bTier = getTraitTier(tObj, bCounts[tApi] || 0);
+          activeTraits.push({
+            apiName: tApi,
+            name: tObj.name,
+            count: cnt,
+            style: tier.style,
+            iconUrl: tObj.iconUrl,
+            upgraded: tier.tierIdx > bTier.tierIdx,
+            upgradeInfo: tier.tierIdx > bTier.tierIdx ? { from: bCounts[tApi] || 0, to: cnt, style: tier.style } : null
+          });
+        }
+      }
+      activeTraits.sort((a, b) => (b.upgraded - a.upgraded) || (b.style - a.style) || (b.count - a.count));
+
+      const topTraits = activeTraits.slice(0, 2).map(t => t.name).join('＋') || '混搭';
+      const topCarries = unitsSorted.slice(0, 2).map(u => state.unitsByApi[u]?.name || '').filter(Boolean).join('／');
+
+      const holderLoad = {};
+      const assignments = emblemObjs.map(emb => {
+        const tier = getTraitTier(state.traitsByApi[emb.traitApi], counts[emb.traitApi] || 0);
+        let holderApi = null;
+        if (state.mode === 'item') {
+          const c = unitsSorted
+            .map(api => state.unitsByApi[api])
+            .filter(u => u && !u.traitApis.includes(emb.traitApi) && (holderLoad[u.apiName] || 0) < 2)
+            .sort((a, b) => ((holderLoad[a.apiName] || 0) - (holderLoad[b.apiName] || 0)) || (b.cost - a.cost))[0];
+          if (c) { holderApi = c.apiName; holderLoad[c.apiName] = (holderLoad[c.apiName] || 0) + 1; }
+        }
+        return {
+          emblem: emb,
+          used: tier.tierIdx > 0 && (state.mode === 'golem' || holderApi !== null),
+          upgraded: tier.tierIdx > getTraitTier(state.traitsByApi[emb.traitApi], bCounts[emb.traitApi] || 0).tierIdx,
+          holderApi,
+          traitCount: counts[emb.traitApi] || 0,
+          tierStyle: tier.style
+        };
+      });
+
+      return {
+        source: 'solver',
+        comp: {
+          name: `變陣 #${idx + 1}：${topTraits}（${topCarries}）`,
+          levelling: `${targetLevel}等自組`,
+          buildsByUnit: {},
+          starSet: new Set()
+        },
+        units: unitsSorted,
+        swapInfo: null,
+        solverScore: Math.round(item.res.score),
+        estAvg: null,
+        baseAvg: null,
+        top4: null,
+        win: null,
+        games: null,
+        tier: 'AI',
+        usedCount: item.res.usedEmb,
+        totalSelected: emblemObjs.length,
+        assignments,
+        prismaticHit: item.res.prismaticHit,
+        goldHit: item.res.goldHit,
+        activeTraits
+      };
+    });
+  }
+
+  function computeRecommendations() {
+    if (state.selected.length === 0) {
+      state.lastResults = { best: [], full3: [], drop1: [], solver: [] };
+      return;
+    }
+
+    const evaluated = state.comps.map(c => evaluateCompWithEmblems(c, state.selected));
+    const nSel = state.selected.length;
+
+    // Full match (uses all selected emblems)
+    const full3 = evaluated
+      .filter(r => r.usedCount === nSel)
+      .sort((a, b) => a.estAvg - b.estAvg)
+      .slice(0, 15);
+
+    // Drop 1 Keep 2 (or partial match when 2-3 selected, using nSel - 1 emblems on high-tier meta comps)
+    const drop1 = evaluated
+      .filter(r => nSel >= 2 && r.usedCount === nSel - 1)
+      .sort((a, b) => a.estAvg - b.estAvg)
+      .slice(0, 15);
+
+    // Combined Best: rank all comps with >= max(1, nSel-1) used emblems by true estAvg
+    // Give slight tie-break preference to full3 if estAvg within 0.08
+    const best = evaluated
+      .filter(r => r.usedCount >= Math.max(1, nSel - 1))
+      .sort((a, b) => {
+        const scoreA = a.estAvg - (a.usedCount === nSel ? 0.06 : 0);
+        const scoreB = b.estAvg - (b.usedCount === nSel ? 0.06 : 0);
+        return scoreA - scoreB;
+      })
+      .slice(0, 15);
+
+    // Layer 2: Instant Combinatorial Solver
+    const solver = runCombinatorialSolver(state.selected, state.targetLevel);
+
+    state.lastResults = { best, full3, drop1, solver };
+  }
+
+  // ---------- Rendering ----------
+  function renderAll() {
+    renderSlots();
+    renderEmblemGrid();
+    computeRecommendations();
+    renderVerdict();
+    renderResults();
+    renderPresets();
+  }
+
+  function renderSlots() {
+    const wrap = document.getElementById('slotsWrap');
+    const labels = ['① 點選第 1 個徽章', '② 點選第 2 個徽章', '③ 點選第 3 個徽章'];
+    wrap.innerHTML = [0, 1, 2].map(idx => {
+      const api = state.selected[idx];
+      if (!api || !state.emblemByApi[api]) {
+        return `<div class="slot" data-slot="${idx}">${labels[idx]}</div>`;
+      }
+      const emb = state.emblemByApi[api];
+      const avgStr = emb.stats ? `均名 ${emb.stats.avg.toFixed(2)}` : emb.traitName;
+      return `
+        <div class="slot filled" data-slot="${idx}" title="點擊移除 ${emb.fullName}">
+          <img src="${emb.iconUrl}" alt="${emb.name}" onerror="this.src='${emb.fallbackIconUrl}'" />
+          <div class="slot-meta">
+            <span class="slot-name">${emb.name}</span>
+            <span class="slot-stat ${avgClass(emb.stats?.avg)}">${avgStr}</span>
+          </div>
+          <span class="slot-remove">✕</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderEmblemGrid() {
+    const grid = document.getElementById('emblemGrid');
+    const q = state.search.trim().toLowerCase();
+    const list = state.emblems.filter(e => {
+      if (state.category !== 'all' && e.category !== state.category) return false;
+      if (q) {
+        const hay = (e.name + ' ' + e.fullName + ' ' + e.traitName + ' ' + e.apiName).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--text-muted);">找不到符合「${state.search}」的徽章</div>`;
+      return;
+    }
+
+    const countMap = {};
+    for (const api of state.selected) countMap[api] = (countMap[api] || 0) + 1;
+
+    grid.innerHTML = list.map(e => {
+      const cnt = countMap[e.apiName] || 0;
+      const avgHtml = e.stats
+        ? `<span class="${avgClass(e.stats.avg)}">${e.stats.avg.toFixed(2)}</span>`
+        : `<span>--</span>`;
+      const uncraftHtml = e.category === 'uncraft' ? `<span class="uncraft-dot">不可合</span>` : '';
+      return `
+        <button class="emblem-btn ${cnt > 0 ? 'selected' : ''}" data-emb="${e.apiName}" title="${e.fullName}（${e.stats ? `均名 ${e.stats.avg.toFixed(2)} / 前四 ${e.stats.top4.toFixed(1)}% / 吃雞 ${e.stats.win.toFixed(1)}%` : '無獨立統計'}）">
+          ${cnt > 0 ? `<span class="emb-count-badge">${cnt}</span>` : ''}
+          <div class="emblem-icon-wrap ${e.isTraitFallback ? 'is-trait-fallback' : ''}">
+            <img src="${e.iconUrl}" alt="${e.name}" loading="lazy" onerror="this.src='${e.fallbackIconUrl}'" />
+          </div>
+          <div class="emblem-info">
+            <div class="emblem-name">${e.name}</div>
+            <div class="emblem-sub">${avgHtml} ${uncraftHtml}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderVerdict() {
+    const box = document.getElementById('verdictBox');
+    if (state.selected.length === 0) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = 'flex';
+
+    const selObjs = state.selected.map(api => state.emblemByApi[api]).filter(Boolean);
+    const sorted = selObjs.slice().sort((a, b) => (a.stats?.avg || 5) - (b.stats?.avg || 5));
+    const bestEmb = sorted[0];
+    const worstEmb = sorted[sorted.length - 1];
+
+    const { full3, drop1, best } = state.lastResults;
+    let headline = '';
+
+    if (state.selected.length < 3) {
+      headline = `已選 ${state.selected.length} 個徽章（可繼續點選至 3 個）。目前以 <strong>${bestEmb.name}徽章</strong> 強度最高${bestEmb.stats ? `（均名 ${bestEmb.stats.avg.toFixed(2)}）` : ''}。`;
+    } else if (full3.length === 0) {
+      const topD = drop1[0];
+      headline = `⚠️ 主流強陣中無「3 徽全吃」固定模板 → <strong>強烈建議改走【棄 3 保 2】</strong>${topD ? `（首推 ${topD.comp.name}，預估均名 ${topD.estAvg.toFixed(2)}）` : ''}，或切到「🧪 演算法自組變陣」看特調陣！`;
+    } else {
+      const topFull = full3[0];
+      const topDrop = drop1[0];
+      const nativeFullCount = full3.filter(r => r.nativeUsedCount === 3).length;
+      if (topDrop && topDrop.estAvg + 0.08 < topFull.estAvg) {
+        const droppedName = topDrop.assignments.find(a => !a.used)?.emblem.name || worstEmb.name;
+        headline = `🎯 關鍵判斷：${nativeFullCount === 0 ? '主流陣中無原生「3 徽全吃」模板，且' : ''}<strong>【放棄 ${droppedName} 徽章】改玩「${topDrop.comp.name}」（預估 ${topDrop.estAvg.toFixed(2)}）</strong>勝率顯著高於硬湊 3 徽（${topFull.comp.name} ${topFull.estAvg.toFixed(2)}）！`;
+      } else {
+        headline = `✨ 黃金三徽組合！找到 <strong>${full3.length} 套「3 徽全吃」強陣</strong>${nativeFullCount > 0 ? `（含 ${nativeFullCount} 套原生直玩）` : '（需微調補牌）'}，首推 <strong>${topFull.comp.name}</strong>（預估均名 ${topFull.estAvg.toFixed(2)}，前四率 ${topFull.top4.toFixed(1)}%）。`;
+      }
+    }
+
+    const chipsHtml = sorted.map((e, i) => {
+      const badge = i === 0 ? '👑核心' : (sorted.length === 3 && i === 2 ? '⚖️可棄順位' : '搭檔');
+      const st = e.stats ? `均名 ${e.stats.avg.toFixed(2)} · 吃雞 ${e.stats.win.toFixed(1)}%` : '待統計';
+      return `<span class="v-chip">${badge} <strong>${e.name}</strong>（<span class="${avgClass(e.stats?.avg)}">${st}</span>）</span>`;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="verdict-main">${headline}</div>
+      <div class="verdict-emblems">${chipsHtml}</div>
+    `;
+  }
+
+  function renderResults() {
+    const bar = document.getElementById('resultBar');
+    const listEl = document.getElementById('compList');
+
+    if (state.selected.length === 0) {
+      bar.style.display = 'none';
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <h3>點選上方 1～3 個徽章，立刻算出本局最強陣容</h3>
+          <p style="font-size:0.84rem;">會自動同時評估「3 徽全吃」、「放棄最弱第 3 徽改玩 T0 強陣（棄 3 保 2）」以及「冷門組合演算法自組變陣」。</p>
+          <div id="presetRow" class="preset-row"></div>
+        </div>
+      `;
+      return;
+    }
+
+    bar.style.display = 'flex';
+    document.getElementById('cntBest').textContent = state.lastResults.best.length;
+    document.getElementById('cntFull3').textContent = state.lastResults.full3.length;
+    document.getElementById('cntDrop1').textContent = state.lastResults.drop1.length;
+    document.getElementById('cntSolver').textContent = state.lastResults.solver.length;
+
+    const items = state.lastResults[state.activeTab] || [];
+    if (items.length === 0) {
+      const tip = state.activeTab === 'full3'
+        ? '目前主流排位陣容中沒有同時吃滿這 3 個徽章的固定陣容，請切到「🎯 棄 3 保 2」或「🧪 演算法自組變陣」查看最佳解法！'
+        : '此分類暫無結果，請切換其他分頁查看推薦。';
+      listEl.innerHTML = `<div class="empty-state"><h3>此分頁無符合陣容</h3><p style="font-size:0.85rem;">${tip}</p></div>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map((r, idx) => renderCompCard(r, idx + 1)).join('');
+  }
+
+  function renderCompCard(r, rank) {
+    const isFull = r.usedCount === r.totalSelected;
+    const isSolver = r.source === 'solver';
+    const cardCls = isSolver ? 'is-solver' : (isFull ? 'is-full3' : 'is-drop1');
+
+    const droppedList = r.assignments.filter(a => !a.used).map(a => a.emblem.name);
+    let matchTag = '';
+    if (isSolver) {
+      matchTag = `<span class="tag tag-solver">🧪 演算法自組 · 吃 ${r.usedCount}/${r.totalSelected} 徽</span>`;
+    } else if (isFull) {
+      matchTag = `<span class="tag tag-full3">✓ ${r.totalSelected} 徽全吃</span>`;
+    } else {
+      matchTag = `<span class="tag tag-drop1">🎯 棄 3 保 2（棄：${droppedList.join('、')}）</span>`;
+    }
+
+    const prismTag = r.prismaticHit ? `<span class="tag tag-prism">🌈 突破稜鏡大羈絆</span>` : '';
+    const lvTag = r.comp.levelling ? `<span class="tag tag-style">${r.comp.levelling}</span>` : '';
+
+    // Stats strip
+    let statsHtml = '';
+    if (isSolver) {
+      statsHtml = `
+        <div class="stats-strip">
+          <div class="stat-cell">
+            <span class="stat-val" style="color:#d8b4fe;">${r.solverScore} 分</span>
+            <span class="stat-lbl">結構綜合評分</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val">${r.activeTraits.length} 個</span>
+            <span class="stat-lbl">啟動羈絆數</span>
+          </div>
+        </div>
+      `;
+    } else {
+      statsHtml = `
+        <div class="stats-strip">
+          <div class="stat-cell">
+            <span class="stat-val ${avgClass(r.estAvg)}">${r.estAvg.toFixed(2)}</span>
+            <span class="stat-lbl">預估均名（原 ${r.baseAvg.toFixed(2)}）</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val" style="color:#34d399;">${r.top4.toFixed(1)}%</span>
+            <span class="stat-lbl">前四率</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val" style="color:#fbbf24;">${r.win.toFixed(1)}%</span>
+            <span class="stat-lbl">吃雞率</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val" style="color:var(--text-muted);">${fmtNum(r.games)}</span>
+            <span class="stat-lbl">即時場數</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Active traits
+    const traitsHtml = r.activeTraits.map(t => {
+      const stCls = `t-style-${[1,3,4,5].includes(t.style) ? t.style : 1}`;
+      const upHtml = t.upgraded ? `<span class="trait-up">▲${t.upgradeInfo.from}→${t.upgradeInfo.to}</span>` : '';
+      return `
+        <span class="trait-pill ${stCls}">
+          ${t.iconUrl ? `<img src="${t.iconUrl}" alt="${t.name}" />` : ''}
+          <span>${t.count} ${t.name}</span>
+          ${upHtml}
+        </span>
+      `;
+    }).join('');
+
+    // Smart swap note
+    let swapHtml = '';
+    if (r.swapInfo) {
+      if (r.swapInfo.type === 'add') {
+        swapHtml = `<div class="swap-note">💡 <strong>9 等補牌建議</strong>：多上一張 <strong>${r.swapInfo.inUnit.name}（${r.swapInfo.inUnit.cost}費）</strong>，直接把徽章羈絆價值拉滿！</div>`;
+      } else if (r.swapInfo.type === 'swap') {
+        swapHtml = `<div class="swap-note">💡 <strong>變陣換牌建議</strong>：下掉 <strong>${r.swapInfo.outUnit.name}</strong> → 換上 <strong>${r.swapInfo.inUnit.name}（${r.swapInfo.inUnit.cost}費）</strong>，即可額外開出徽章羈絆！</div>`;
+      }
+    }
+
+    // Map emblem holders by unit api
+    const embByHolder = {};
+    for (const a of r.assignments) {
+      if (a.used && a.holderApi) {
+        embByHolder[a.holderApi] = embByHolder[a.holderApi] || [];
+        embByHolder[a.holderApi].push(a.emblem.name);
+      }
+    }
+
+    // Champions sorted by cost desc
+    const sortedUnits = r.units.slice().sort((a, b) => {
+      const ua = state.unitsByApi[a], ub = state.unitsByApi[b];
+      const aCarry = r.comp.buildsByUnit[a] ? 1 : 0;
+      const bCarry = r.comp.buildsByUnit[b] ? 1 : 0;
+      return (bCarry - aCarry) || ((ub?.cost || 0) - (ua?.cost || 0));
+    });
+
+    const champsHtml = sortedUnits.map(uApi => {
+      const u = state.unitsByApi[uApi];
+      if (!u) return '';
+      const is3Star = r.comp.starSet.has(uApi);
+      const isSwappedIn = r.swapInfo && r.swapInfo.inUnit.apiName === uApi;
+      const buildItems = (r.comp.buildsByUnit[uApi] || []).map(itApi => {
+        const itObj = state.itemsByApi[itApi];
+        return itObj && itObj.iconUrl
+          ? `<img src="${itObj.iconUrl}" alt="${itObj.name}" title="${itObj.name}" />`
+          : '';
+      }).join('');
+      const heldEmbs = embByHolder[uApi]
+        ? embByHolder[uApi].map(n => `<div class="champ-emb-tag" title="配戴：${n}徽章">帶${n}</div>`).join('')
+        : '';
+
+      return `
+        <div class="champ-card" title="${u.name}（${u.cost}費）· 羈絆：${u.traits.join(' / ')}">
+          <div class="champ-stars">${is3Star ? '★★★' : ''}</div>
+          <div class="champ-img-box c${u.cost}">
+            ${isSwappedIn ? '<span class="champ-swap-badge">補</span>' : ''}
+            ${u.iconUrl ? `<img src="${u.iconUrl}" alt="${u.name}" loading="lazy" />` : ''}
+            <span class="champ-cost-tag">${u.cost}</span>
+          </div>
+          <div class="champ-name">${u.name}</div>
+          ${heldEmbs || `<div class="champ-items">${buildItems}</div>`}
+        </div>
+      `;
+    }).join('');
+
+    // Footer emblem assignment summary
+    const assignHtml = r.assignments.map(a => {
+      if (!a.used) {
+        return `<span class="assign-chip dropped">${a.emblem.name}徽章（棄用／未開羈絆）</span>`;
+      }
+      const where = state.mode === 'golem'
+        ? '魔像生效'
+        : (a.holderApi && state.unitsByApi[a.holderApi] ? `給 ${state.unitsByApi[a.holderApi].name}` : '生效');
+      return `<span class="assign-chip used">${a.emblem.name}徽章 → ${where}（${a.traitCount}）</span>`;
+    }).join('');
+
+    return `
+      <article class="comp-card ${cardCls}">
+        <div class="comp-head">
+          <div class="comp-title-wrap">
+            <span class="tier-badge tier-${r.tier}">${r.tier}</span>
+            <span class="comp-name">#${rank} ${r.comp.name}</span>
+            ${matchTag}
+            ${prismTag}
+            ${lvTag}
+          </div>
+          ${statsHtml}
+        </div>
+        <div class="traits-row">${traitsHtml}</div>
+        ${swapHtml}
+        <div class="champs-row">${champsHtml}</div>
+        <div class="comp-foot">
+          <div class="emblem-assign-list">${assignHtml}</div>
+          <span>${r.units.length} 人口棋盤</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPresets() {
+    const row = document.getElementById('presetRow');
+    if (!row || state.emblems.length < 6) return;
+    // Build 2 smart live presets from the current set's emblems so friends can 1-click try!
+    const top3 = state.emblems.slice(0, 3);
+    const mix3 = [state.emblems[0], state.emblems[Math.floor(state.emblems.length / 2)], state.emblems[state.emblems.length - 1]];
+    const presets = [
+      { label: `試算熱門組合：${top3.map(e => e.name).join(' + ')}`, apis: top3.map(e => e.apiName) },
+      { label: `試算冷門/混搭：${mix3.map(e => e.name).join(' + ')}`, apis: mix3.map(e => e.apiName) }
+    ];
+    row.innerHTML = presets.map((p, i) =>
+      `<button class="btn preset-btn" data-pidx="${i}">⚡ ${p.label}</button>`
+    ).join('');
+    row.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.pidx);
+        state.selected = presets[idx].apis.slice();
+        state.activeTab = 'best';
+        syncTabUI();
+        renderAll();
+      });
+    });
+  }
+
+  function syncTabUI() {
+    document.querySelectorAll('#resultTabs .tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === state.activeTab);
+    });
+  }
+
+  // ---------- Event Binding ----------
+  document.getElementById('emblemGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.emblem-btn');
+    if (!btn) return;
+    const api = btn.dataset.emb;
+    if (!api) return;
+    if (state.selected.length < 3) {
+      state.selected.push(api);
+    } else {
+      // If already 3 selected: if clicked one is selected, remove one copy; otherwise replace oldest slot
+      const idx = state.selected.indexOf(api);
+      if (idx !== -1) state.selected.splice(idx, 1);
+      else {
+        state.selected.shift();
+        state.selected.push(api);
+      }
+    }
+    renderAll();
+  });
+
+  document.getElementById('slotsWrap').addEventListener('click', (e) => {
+    const slot = e.target.closest('.slot.filled');
+    if (!slot) return;
+    const idx = Number(slot.dataset.slot);
+    if (idx >= 0 && idx < state.selected.length) {
+      state.selected.splice(idx, 1);
+      renderAll();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    state.selected = [];
+    renderAll();
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', () => {
+    loadAllData(true);
+  });
+
+  document.getElementById('golemSeg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-mode]');
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    document.querySelectorAll('#golemSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    renderAll();
+  });
+
+  document.getElementById('levelSeg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-lv]');
+    if (!btn) return;
+    state.targetLevel = Number(btn.dataset.lv);
+    document.querySelectorAll('#levelSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    renderAll();
+  });
+
+  document.getElementById('catSeg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    state.category = btn.dataset.cat;
+    document.querySelectorAll('#catSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    renderEmblemGrid();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.search = e.target.value || '';
+    renderEmblemGrid();
+  });
+
+  document.getElementById('resultTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    state.activeTab = btn.dataset.tab;
+    syncTabUI();
+    renderResults();
+  });
+
+  // Boot!
+  loadAllData(false);
+})();
+</script>
+</body>
+</html>

@@ -1,149 +1,349 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>聯盟戰棋 3 徽章局選陣協助器｜繁中即時版（自動跨季更新）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>聯盟戰棋 3 徽章選陣協助器｜繁中即時版</title>
   <style>
-    :root {
-      --bg: #0b0f19;
-      --bg-elev: #121826;
-      --bg-card: #161e2e;
-      --bg-hover: #1e293d;
-      --border: #263248;
-      --border-strong: #3a4c6e;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --accent: #38bdf8;
-      --gold: #f59e0b;
-      --emerald: #10b981;
-      --rose: #f43f5e;
-      --purple: #a855f7;
-      --cost1: #94a3b8;
-      --cost2: #22c55e;
-      --cost3: #3b82f6;
-      --cost4: #c026d3;
-      --cost5: #f59e0b;
-      --cost7: #ec4899;
-      --radius: 12px;
-      --radius-sm: 8px;
+    /* ================= Apple iOS Design System ================= */
+    :root, [data-theme="light"] {
+      --bg-canvas: #f2f2f7;
+      --bg-mesh-1: rgba(0, 122, 255, 0.08);
+      --bg-mesh-2: rgba(175, 82, 222, 0.07);
+      --surface: #ffffff;
+      --surface-secondary: #f8f8fa;
+      --surface-hover: #f2f2f7;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(60, 60, 67, 0.12);
+      --hairline: rgba(60, 60, 67, 0.11);
+      --hairline-strong: rgba(60, 60, 67, 0.2);
+      --seg-bg: rgba(118, 118, 128, 0.12);
+      --seg-thumb: #ffffff;
+      --seg-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+
+      --text-primary: #1c1c1e;
+      --text-secondary: #636366;
+      --text-tertiary: #8e8e93;
+
+      --ios-blue: #007aff;
+      --ios-blue-hover: #0066d6;
+      --ios-blue-soft: rgba(0, 122, 255, 0.11);
+      --ios-green: #248a3d;
+      --ios-green-bright: #34c759;
+      --ios-green-soft: rgba(52, 199, 89, 0.14);
+      --ios-orange: #c96a00;
+      --ios-orange-bright: #ff9500;
+      --ios-orange-soft: rgba(255, 149, 0, 0.14);
+      --ios-red: #d70015;
+      --ios-red-bright: #ff3b30;
+      --ios-red-soft: rgba(255, 59, 48, 0.12);
+      --ios-purple: #8944ab;
+      --ios-purple-bright: #af52de;
+      --ios-purple-soft: rgba(175, 82, 222, 0.13);
+
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.045), 0 0.5px 2px rgba(0, 0, 0, 0.04);
+      --shadow-card-hover: 0 8px 26px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-dock: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+
+      --cost1: #8e8e93;
+      --cost2: #34c759;
+      --cost3: #007aff;
+      --cost4: #af52de;
+      --cost5: #ff9500;
+      --cost7: #ff2d55;
+
+      --trait-bronze-bg: rgba(180, 100, 35, 0.12);
+      --trait-bronze-fg: #9a5216;
+      --trait-silver-bg: rgba(118, 118, 128, 0.15);
+      --trait-silver-fg: #48484a;
+      --trait-gold-bg: rgba(255, 159, 10, 0.18);
+      --trait-gold-fg: #a15c00;
+      --trait-prism-bg: linear-gradient(135deg, rgba(175,82,222,0.18), rgba(0,122,255,0.18), rgba(52,199,89,0.16));
+      --trait-prism-fg: #5e2c91;
+
+      --icon-well: #1c1c1e;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [data-theme="dark"] {
+      --bg-canvas: #000000;
+      --bg-mesh-1: rgba(10, 132, 255, 0.14);
+      --bg-mesh-2: rgba(191, 90, 242, 0.12);
+      --surface: #1c1c1e;
+      --surface-secondary: #2c2c2e;
+      --surface-hover: #3a3a3c;
+      --glass-bg: rgba(28, 28, 30, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --hairline: rgba(255, 255, 255, 0.1);
+      --hairline-strong: rgba(255, 255, 255, 0.2);
+      --seg-bg: rgba(118, 118, 128, 0.28);
+      --seg-thumb: #636366;
+      --seg-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+      --text-primary: #f5f5f7;
+      --text-secondary: #aeaeb2;
+      --text-tertiary: #8e8e93;
+
+      --ios-blue: #0a84ff;
+      --ios-blue-hover: #409cff;
+      --ios-blue-soft: rgba(10, 132, 255, 0.2);
+      --ios-green: #30d158;
+      --ios-green-bright: #30d158;
+      --ios-green-soft: rgba(48, 209, 88, 0.18);
+      --ios-orange: #ff9f0a;
+      --ios-orange-bright: #ff9f0a;
+      --ios-orange-soft: rgba(255, 159, 10, 0.18);
+      --ios-red: #ff453a;
+      --ios-red-bright: #ff453a;
+      --ios-red-soft: rgba(255, 69, 58, 0.18);
+      --ios-purple: #bf5af2;
+      --ios-purple-bright: #bf5af2;
+      --ios-purple-soft: rgba(191, 90, 242, 0.2);
+
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.45);
+      --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+      --trait-bronze-bg: rgba(217, 130, 60, 0.2);
+      --trait-bronze-fg: #f5b982;
+      --trait-silver-bg: rgba(174, 174, 178, 0.2);
+      --trait-silver-fg: #e5e5ea;
+      --trait-gold-bg: rgba(255, 159, 10, 0.22);
+      --trait-gold-fg: #ffd60a;
+      --trait-prism-bg: linear-gradient(135deg, rgba(191,90,242,0.32), rgba(10,132,255,0.3), rgba(48,209,88,0.22));
+      --trait-prism-fg: #ffffff;
+
+      --icon-well: #2c2c2e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -5%, var(--bg-mesh-1), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 0%, var(--bg-mesh-2), transparent 65%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.48;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Dynamic Island Toast */
+    .ios-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px) scale(0.92);
+      z-index: 999;
+      background: #1c1c1e;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      max-width: calc(100vw - 24px);
+    }
+    .ios-toast.show {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+    }
+    .toast-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #34c759;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .toast-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #aeaeb2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Container */
     .container {
-      max-width: 1240px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 16px 16px 64px;
+      padding: 20px 18px 72px;
     }
 
-    /* Header */
+    /* Apple Navigation Header */
     .header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #7c3aed 100%);
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #0a84ff 0%, #5e5ce6 55%, #bf5af2 100%);
+      box-shadow: 0 6px 16px rgba(10, 132, 255, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      font-weight: 900;
       color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       flex-shrink: 0;
     }
     .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
     .brand .subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .status-bar {
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    .pill {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       font-size: 0.78rem;
       font-weight: 600;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
-    .pill.live {
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.08);
+    .status-pill.live {
+      color: var(--ios-green);
+      background: var(--ios-green-soft);
+      border-color: transparent;
     }
-    .pill .dot {
+    .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: currentColor;
     }
-    .btn {
+
+    /* Buttons */
+    .ios-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elev);
-      color: var(--text);
-      font-size: 0.8rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: transform 0.14s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.16s, opacity 0.16s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
-    .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-danger { border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
-    .btn-danger:hover { background: rgba(244, 63, 94, 0.12); border-color: var(--rose); }
+    .ios-btn:hover { background: var(--surface-hover); }
+    .ios-btn:active { transform: scale(0.96); }
+    .ios-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Sticky 3-Slot Emblem Dock */
+    .ios-btn-primary {
+      background: var(--ios-blue);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
+    }
+    .ios-btn-primary:hover { background: var(--ios-blue-hover); color: #ffffff; }
+
+    .ios-btn-tinted {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .ios-btn-tinted:hover { opacity: 0.85; background: var(--ios-blue-soft); }
+
+    .ios-btn-danger {
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .ios-btn-danger:hover { opacity: 0.85; background: var(--ios-red-soft); }
+
+    /* iOS Segmented Control */
+    .ios-seg {
+      display: inline-flex;
+      background: var(--seg-bg);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+    }
+    .ios-seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8.5px;
+      cursor: pointer;
+      transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
+      white-space: nowrap;
+    }
+    .ios-seg button.active {
+      background: var(--seg-thumb);
+      color: var(--text-primary);
+      box-shadow: var(--seg-shadow);
+    }
+
+    /* Sticky Frosted Glass 3-Slot Dock */
     .dock {
       position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 15, 25, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      top: 10px;
+      z-index: 50;
+      background: var(--glass-bg);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-dock);
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -153,64 +353,63 @@
     .slots-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
     .slot {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-width: 158px;
+      gap: 9px;
+      min-width: 156px;
       height: 46px;
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      border: 1.5px dashed var(--border-strong);
-      background: var(--bg-elev);
-      color: var(--text-dim);
+      padding: 5px 12px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--hairline-strong);
+      background: var(--surface-secondary);
+      color: var(--text-tertiary);
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
-      position: relative;
+      transition: transform 0.14s, border-color 0.18s, background-color 0.18s;
     }
     .slot.filled {
       border-style: solid;
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.08);
-      color: var(--text);
+      border-color: rgba(0, 122, 255, 0.35);
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
     .slot.filled:hover {
-      border-color: var(--rose);
-      background: rgba(244, 63, 94, 0.1);
+      border-color: var(--ios-red-bright);
     }
-    .slot img {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      object-fit: cover;
+    .slot.filled:active { transform: scale(0.97); }
+    .slot-img-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--icon-well);
+      overflow: hidden;
       flex-shrink: 0;
-    }
-    .slot-meta {
       display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-      overflow: hidden;
+      align-items: center;
+      justify-content: center;
     }
-    .slot-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 110px;
-    }
-    .slot-stat {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
+    .slot-img-box.is-trait-fallback { padding: 4px; }
+    .slot-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .slot-meta { display: flex; flex-direction: column; line-height: 1.2; overflow: hidden; }
+    .slot-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 104px; font-weight: 700; }
+    .slot-stat { font-size: 0.72rem; color: var(--text-secondary); }
     .slot-remove {
       margin-left: auto;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      padding-left: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--seg-bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
     }
 
     .dock-controls {
@@ -219,261 +418,244 @@
       align-items: center;
       gap: 8px;
     }
-    .seg {
-      display: inline-flex;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 2px;
-    }
-    .seg button {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .seg button.active {
-      background: var(--accent);
-      color: #0b0f19;
-    }
 
-    /* Emblem Picker Panel */
-    .panel {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+    /* Grouped Inset Panel (Emblem Picker) */
+    .ios-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      padding: 16px 18px;
       margin-bottom: 16px;
     }
-    .picker-top {
+    .picker-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .picker-title {
-      font-size: 0.92rem;
+    .picker-head.collapsed { margin-bottom: 0; }
+    .section-title {
+      font-size: 1rem;
       font-weight: 700;
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .picker-filters {
+    .section-hint {
+      font-size: 0.78rem;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+    .picker-tools {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    .search-input {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      width: 185px;
+    .ios-search {
+      background: var(--seg-bg);
+      border: 1px solid transparent;
+      border-radius: 11px;
+      color: var(--text-primary);
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      width: 176px;
       outline: none;
+      transition: background-color 0.16s, border-color 0.16s, box-shadow 0.16s;
     }
-    .search-input:focus { border-color: var(--accent); }
+    .ios-search::placeholder { color: var(--text-tertiary); }
+    .ios-search:focus {
+      background: var(--surface);
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 3px var(--ios-blue-soft);
+    }
 
     .emblem-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+      gap: 9px;
     }
     .emblem-btn {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text);
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-secondary);
+      color: var(--text-primary);
       cursor: pointer;
       text-align: left;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      transition: transform 0.14s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
       position: relative;
       user-select: none;
     }
     .emblem-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      border-color: var(--hairline-strong);
     }
+    .emblem-btn:active { transform: scale(0.96); }
     .emblem-btn.selected {
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.14);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+      background: var(--ios-blue-soft);
+      border-color: var(--ios-blue);
+      box-shadow: 0 2px 10px rgba(0, 122, 255, 0.16);
     }
     .emblem-icon-wrap {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      background: #0f172a;
-      border: 1px solid var(--border-strong);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--icon-well);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
-    .emblem-icon-wrap.is-trait-fallback {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, #272011, #1e293b);
-      padding: 4px;
-    }
-    .emblem-icon-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .emblem-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .emblem-icon-wrap.is-trait-fallback { padding: 5px; }
+    .emblem-icon-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .emblem-info { min-width: 0; flex: 1; }
     .emblem-name {
-      font-size: 0.8rem;
+      font-size: 0.83rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      letter-spacing: -0.01em;
     }
     .emblem-sub {
       display: flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.69rem;
-      color: var(--text-muted);
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
       margin-top: 1px;
     }
-    .avg-good { color: #34d399; font-weight: 700; }
-    .avg-mid { color: #fbbf24; font-weight: 700; }
-    .avg-weak { color: #fb7185; font-weight: 700; }
+    .avg-good { color: var(--ios-green); font-weight: 700; }
+    .avg-mid { color: var(--ios-orange); font-weight: 700; }
+    .avg-weak { color: var(--ios-red); font-weight: 700; }
+
     .emb-count-badge {
       position: absolute;
       top: -6px;
       right: -6px;
-      background: var(--gold);
-      color: #0b0f19;
+      background: var(--ios-blue);
+      color: #ffffff;
       font-size: 0.7rem;
-      font-weight: 900;
-      width: 20px;
-      height: 20px;
+      font-weight: 800;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 122, 255, 0.4);
     }
-    .uncraft-dot {
-      display: inline-block;
-      padding: 0 4px;
-      border-radius: 4px;
-      background: rgba(168, 85, 247, 0.2);
-      color: #d8b4fe;
-      font-size: 0.65rem;
+    .uncraft-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--ios-purple-soft);
+      color: var(--ios-purple);
     }
 
-    /* Quick Verdict Banner */
+    /* Smart Verdict Callout (Apple Intelligence Style) */
     .verdict-box {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      padding: 14px 18px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
     }
+    .verdict-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--ios-blue-soft), var(--ios-purple-soft) 55%, transparent);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .verdict-main, .verdict-emblems { position: relative; z-index: 1; }
     .verdict-main {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.5;
     }
-    .verdict-main strong { color: #fde68a; }
-    .verdict-emblems {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .verdict-main strong { font-weight: 700; color: var(--text-primary); }
+    .verdict-emblems { display: flex; flex-wrap: wrap; gap: 6px; }
     .v-chip {
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+      font-weight: 600;
     }
+    .v-chip strong { color: var(--text-primary); }
 
-    /* Result Tabs */
+    /* Result Tabs Bar */
     .result-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tab-btn {
-      padding: 7px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    .tab-btn.active {
-      background: #1d4ed8;
-      border-color: #3b82f6;
-      color: #fff;
+      margin-bottom: 14px;
     }
     .tab-count {
       display: inline-block;
-      margin-left: 5px;
-      padding: 0 6px;
+      margin-left: 4px;
+      padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(0,0,0,0.28);
+      background: var(--seg-bg);
+      color: var(--text-secondary);
       font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .ios-seg button.active .tab-count {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
     }
 
     /* Comp Cards */
     .comp-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .comp-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      transition: border-color 0.15s;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
     }
-    .comp-card:hover { border-color: var(--border-strong); }
-    .comp-card.is-full3 { border-left: 4px solid var(--emerald); }
-    .comp-card.is-drop1 { border-left: 4px solid var(--gold); }
-    .comp-card.is-solver { border-left: 4px solid var(--purple); }
+    .comp-card:hover {
+      box-shadow: var(--shadow-card-hover);
+    }
 
     .comp-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
     .comp-title-wrap {
       display: flex;
@@ -482,113 +664,166 @@
       gap: 8px;
     }
     .tier-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
+      font-weight: 800;
       font-size: 0.9rem;
       flex-shrink: 0;
     }
-    .tier-S { background: #ef4444; color: #fff; }
-    .tier-A { background: #f59e0b; color: #0b0f19; }
-    .tier-B { background: #3b82f6; color: #fff; }
-    .tier-C { background: #475569; color: #e2e8f0; }
-    .tier-AI { background: #7c3aed; color: #fff; font-size: 0.75rem; }
+    .tier-S { background: linear-gradient(135deg, #ff3b30, #ff6b57); color: #fff; }
+    .tier-A { background: linear-gradient(135deg, #ff9500, #ffb340); color: #fff; }
+    .tier-B { background: linear-gradient(135deg, #007aff, #5ac8fa); color: #fff; }
+    .tier-C { background: var(--seg-bg); color: var(--text-secondary); }
+    .tier-AI { background: linear-gradient(135deg, #af52de, #5e5ce6); color: #fff; font-size: 0.76rem; }
 
     .comp-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-    .tag {
-      font-size: 0.72rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      letter-spacing: -0.02em;
     }
-    .tag-full3 { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .tag-drop1 { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .tag-prism { background: linear-gradient(90deg, rgba(168,85,247,0.3), rgba(56,189,248,0.3), rgba(245,158,11,0.3)); color: #f8fafc; border: 1px solid rgba(192,132,252,0.55); }
-    .tag-style { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
-    .tag-solver { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
 
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-full3 { background: var(--ios-green-soft); color: var(--ios-green); }
+    .badge-drop1 { background: var(--ios-orange-soft); color: var(--ios-orange); }
+    .badge-prism { background: var(--trait-prism-bg); color: var(--trait-prism-fg); }
+    .badge-style { background: var(--seg-bg); color: var(--text-secondary); }
+    .badge-solver { background: var(--ios-purple-soft); color: var(--ios-purple); }
+
+    .comp-head-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
     .stats-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
     }
     .stat-cell {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      line-height: 1.2;
+      line-height: 1.22;
     }
-    .stat-val { font-size: 0.92rem; font-weight: 800; }
-    .stat-lbl { font-size: 0.68rem; color: var(--text-muted); }
+    .stat-val { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; }
+    .stat-lbl { font-size: 0.7rem; color: var(--text-tertiary); font-weight: 500; }
+
+    .copy-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-code-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ios-blue);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(0, 122, 255, 0.28);
+      transition: transform 0.14s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.16s;
+      white-space: nowrap;
+    }
+    .copy-code-btn:hover { background: var(--ios-blue-hover); }
+    .copy-code-btn:active { transform: scale(0.95); }
+    .copy-code-btn.copied {
+      background: var(--ios-green-bright);
+      box-shadow: 0 3px 10px rgba(52, 199, 89, 0.3);
+    }
 
     /* Traits Row */
     .traits-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .trait-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 0.77rem;
       font-weight: 700;
-      border: 1px solid transparent;
     }
-    .trait-pill img { width: 15px; height: 15px; object-fit: contain; }
-    .t-style-1 { background: rgba(180, 83, 9, 0.22); border-color: rgba(180, 83, 9, 0.5); color: #fdba74; }
-    .t-style-3 { background: rgba(148, 163, 184, 0.2); border-color: rgba(203, 213, 225, 0.45); color: #e2e8f0; }
-    .t-style-4 { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.6); color: #fde68a; }
-    .t-style-5 { background: linear-gradient(135deg, rgba(168,85,247,0.32), rgba(56,189,248,0.32)); border-color: #c084fc; color: #fff; }
-    .t-style-0 { background: rgba(30, 41, 59, 0.7); border-color: var(--border); color: var(--text-dim); }
+    .trait-pill img {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 1px rgba(0,0,0,0.45));
+    }
+    [data-theme="light"] .trait-pill img {
+      filter: brightness(0.25) contrast(1.2);
+    }
+    .t-style-1 { background: var(--trait-bronze-bg); color: var(--trait-bronze-fg); }
+    .t-style-3 { background: var(--trait-silver-bg); color: var(--trait-silver-fg); }
+    .t-style-4 { background: var(--trait-gold-bg); color: var(--trait-gold-fg); }
+    .t-style-5 { background: var(--trait-prism-bg); color: var(--trait-prism-fg); }
     .trait-up {
       font-size: 0.68rem;
-      padding: 0 4px;
-      border-radius: 4px;
-      background: rgba(16, 185, 129, 0.25);
-      color: #6ee7b7;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--ios-green-soft);
+      color: var(--ios-green);
+    }
+
+    /* Swap Suggestion Banner */
+    .swap-note {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
     /* Champions Row */
     .champs-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 11px;
+      margin-bottom: 12px;
     }
     .champ-card {
       width: 68px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
     }
     .champ-stars {
-      font-size: 0.68rem;
-      color: #fbbf24;
-      height: 13px;
-      line-height: 13px;
+      font-size: 0.7rem;
+      color: #ff9500;
+      height: 14px;
+      line-height: 14px;
       letter-spacing: -1px;
     }
     .champ-img-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 9px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
       border: 2.5px solid var(--cost1);
       overflow: hidden;
-      background: #0f172a;
+      background: var(--icon-well);
       position: relative;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
     }
     .champ-img-box.c1 { border-color: var(--cost1); }
     .champ-img-box.c2 { border-color: var(--cost2); }
@@ -596,37 +831,34 @@
     .champ-img-box.c4 { border-color: var(--cost4); }
     .champ-img-box.c5 { border-color: var(--cost5); }
     .champ-img-box.c7 { border-color: var(--cost7); }
-    .champ-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .champ-img-box img { width: 100%; height: 100%; object-fit: cover; }
     .champ-cost-tag {
       position: absolute;
-      bottom: 1px;
+      bottom: 2px;
       right: 2px;
       font-size: 0.62rem;
       font-weight: 800;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       color: #fff;
-      padding: 0 3px;
-      border-radius: 3px;
+      padding: 0 4px;
+      border-radius: 5px;
     }
     .champ-swap-badge {
       position: absolute;
-      top: 1px;
-      left: 1px;
+      top: 2px;
+      left: 2px;
       font-size: 0.6rem;
       font-weight: 800;
-      background: #059669;
+      background: #34c759;
       color: #fff;
-      padding: 0 3px;
-      border-radius: 3px;
+      padding: 0 4px;
+      border-radius: 5px;
     }
     .champ-name {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      margin-top: 3px;
+      margin-top: 4px;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -636,204 +868,216 @@
     .champ-items {
       display: flex;
       gap: 2px;
-      margin-top: 2px;
+      margin-top: 3px;
       min-height: 18px;
       justify-content: center;
     }
     .champ-items img {
-      width: 17px;
-      height: 17px;
-      border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.25);
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
     .champ-emb-tag {
       margin-top: 2px;
-      font-size: 0.64rem;
-      padding: 1px 4px;
-      border-radius: 4px;
-      background: rgba(245, 158, 11, 0.22);
-      color: #fde68a;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--ios-orange-soft);
+      color: var(--ios-orange);
       max-width: 68px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Footer Notes on Card */
+    /* Card Footer */
     .comp-foot {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.76rem;
+      color: var(--text-tertiary);
     }
-    .emblem-assign-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .emblem-assign-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .assign-chip {
-      padding: 3px 7px;
-      border-radius: 5px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 8px;
       font-size: 0.74rem;
+      font-weight: 600;
     }
-    .assign-chip.used { border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
-    .assign-chip.dropped { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; text-decoration: line-through; }
+    .assign-chip.used { background: var(--ios-green-soft); color: var(--ios-green); }
+    .assign-chip.dropped { background: var(--ios-red-soft); color: var(--ios-red); text-decoration: line-through; }
 
-    .swap-note {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #bae6fd;
-      padding: 6px 10px;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      margin-bottom: 10px;
-    }
-
-    /* Empty / Loading states */
+    /* Empty / Loading */
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
-      background: var(--bg-elev);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      color: var(--text-muted);
+      padding: 46px 24px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      color: var(--text-secondary);
     }
-    .empty-state h3 { color: var(--text); margin-bottom: 6px; font-size: 1rem; }
+    .empty-state h3 {
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      justify-content: center;
+    }
     .loader {
       display: inline-block;
       width: 24px;
       height: 24px;
-      border: 3px solid var(--border-strong);
-      border-top-color: var(--accent);
+      border: 2.5px solid var(--hairline-strong);
+      border-top-color: var(--ios-blue);
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      animation: spin 0.75s linear infinite;
       margin-bottom: 10px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-      justify-content: center;
-    }
     .footer-note {
-      margin-top: 28px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
       font-size: 0.75rem;
-      color: var(--text-dim);
+      color: var(--text-tertiary);
       text-align: center;
+      line-height: 1.65;
     }
 
-    @media (max-width: 640px) {
-      .slot { min-width: calc(33% - 7px); padding: 4px 6px; }
-      .slot-name { max-width: 64px; font-size: 0.74rem; }
+    @media (max-width: 720px) {
+      .container { padding: 14px 12px 60px; }
+      .brand h1 { font-size: 1.2rem; }
+      .dock { border-radius: 18px; padding: 10px 11px; top: 6px; }
+      .slot { min-width: calc(33.33% - 6px); padding: 4px 7px; height: 42px; }
+      .slot-name { max-width: 56px; font-size: 0.73rem; }
       .emblem-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
-      .stats-strip { gap: 8px; }
+      .comp-card { padding: 14px 14px; border-radius: 18px; }
+      .comp-head-right { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
 <body>
+  <!-- Dynamic Island Toast -->
+  <div id="iosToast" class="ios-toast" role="status" aria-live="polite">
+    <span class="toast-check">✓</span>
+    <div>
+      <div id="toastTitle">已複製遊戲陣容代碼</div>
+      <span id="toastSub" class="toast-sub"></span>
+    </div>
+  </div>
+
   <div class="container">
-    <!-- Top Header -->
+    <!-- Header -->
     <header class="header">
       <div class="brand">
-        <div class="brand-icon">3徽</div>
+        <div class="app-icon">3徽</div>
         <div>
-          <h1>聯盟戰棋 3 徽章局選陣協助器</h1>
-          <div class="subtitle">繁體中文 30 秒極速找陣 · 全吃 3 徽／棄 3 保 2／演算法自組變陣 · 自動同步最新賽季（S19 → S20+）</div>
+          <h1>聯盟戰棋 3 徽章選陣協助器</h1>
+          <div class="subtitle">繁體中文 30 秒極速找陣 · 一鍵複製遊戲陣容代碼 · 自動同步最新賽季（S19 → S20+）</div>
         </div>
       </div>
-      <div class="status-bar">
-        <span id="statusPill" class="pill"><span class="dot"></span> 正在連線抓取最新賽季數據…</span>
-        <span id="gamesPill" class="pill" style="display:none;"></span>
-        <button id="refreshBtn" class="btn" title="強制重新抓取最新改版數據">↻ 重新同步</button>
+      <div class="header-actions">
+        <span id="statusPill" class="status-pill"><span class="status-dot"></span> 正在同步最新賽季…</span>
+        <span id="gamesPill" class="status-pill tabular" style="display:none;"></span>
+        <div class="ios-seg" id="themeSeg" title="切換 Apple 淺色／深色外觀">
+          <button data-theme="light" class="active">☀️ 淺色</button>
+          <button data-theme="dark">🌙 深色</button>
+        </div>
+        <button id="refreshBtn" class="ios-btn" title="強制重新抓取最新改版數據">↻ 同步</button>
       </div>
     </header>
 
-    <!-- Sticky 3-Slot Emblem Dock -->
+    <!-- Sticky Frosted Glass Dock -->
     <section class="dock">
       <div class="slots-wrap" id="slotsWrap">
-        <div class="slot" data-slot="0">① 點選第 1 個徽章</div>
-        <div class="slot" data-slot="1">② 點選第 2 個徽章</div>
-        <div class="slot" data-slot="2">③ 點選第 3 個徽章</div>
+        <div class="slot" data-slot="0">① 第 1 個徽章</div>
+        <div class="slot" data-slot="1">② 第 2 個徽章</div>
+        <div class="slot" data-slot="2">③ 第 3 個徽章</div>
       </div>
       <div class="dock-controls">
-        <div class="seg" id="golemSeg" title="選擇徽章是掛在訓練魔像上，還是需要佔用棋子裝備欄">
-          <button data-mode="golem" class="active">🗿 訓練魔像（不佔裝）</button>
-          <button data-mode="item">🎒 裝備欄（需找人帶）</button>
+        <div class="ios-seg" id="golemSeg" title="選擇徽章掛載於訓練魔像或棋子裝備欄">
+          <button data-mode="golem" class="active">🗿 訓練魔像</button>
+          <button data-mode="item">🎒 裝備欄</button>
         </div>
-        <div class="seg" id="levelSeg" title="目標成型人口">
-          <button data-lv="8" class="active">8 等成型</button>
-          <button data-lv="9">9 等大成</button>
+        <div class="ios-seg" id="levelSeg" title="目標成型人口">
+          <button data-lv="8" class="active">8 等</button>
+          <button data-lv="9">9 等</button>
         </div>
-        <button id="clearBtn" class="btn btn-danger">✕ 清空</button>
+        <button id="clearBtn" class="ios-btn ios-btn-danger">清空</button>
       </div>
     </section>
 
-    <!-- Emblem Picker -->
-    <section class="panel" id="pickerPanel">
-      <div class="picker-top">
-        <div class="picker-title">
+    <!-- Emblem Picker Card -->
+    <section class="ios-card" id="pickerPanel">
+      <div class="picker-head" id="pickerHead">
+        <div class="section-title">
           <span>選擇本局開出的 3 個徽章</span>
-          <span style="font-size:0.75rem;color:var(--text-muted);font-weight:500;">（左鍵點選加入，重複點擊或再點上方格可取消；數字為當版即時平均名次）</span>
+          <span class="section-hint">數字為當版即時均名</span>
         </div>
-        <div class="picker-filters">
-          <div class="seg" id="catSeg">
+        <div class="picker-tools">
+          <div class="ios-seg" id="catSeg">
             <button data-cat="all" class="active">全部</button>
-            <button data-cat="spatula">鍋鏟(種族)</button>
-            <button data-cat="pan">平底鍋(職業)</button>
-            <button data-cat="uncraft">不可合成</button>
+            <button data-cat="spatula">鍋鏟</button>
+            <button data-cat="pan">平底鍋</button>
+            <button data-cat="uncraft">不可合</button>
           </div>
-          <input id="searchInput" class="search-input" type="text" placeholder="搜尋中文/英文徽章…" />
+          <input id="searchInput" class="ios-search" type="search" placeholder="搜尋中文或英文…" />
+          <button id="togglePickerBtn" class="ios-btn ios-btn-tinted" style="display:none;">收合徽章盤</button>
         </div>
       </div>
       <div id="emblemGrid" class="emblem-grid">
-        <div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-muted);">
+        <div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--text-secondary);">
           <div class="loader"></div>
-          <div>正在自動偵測最新賽季與下載繁中羈絆資料…</div>
+          <div>正在自動連線抓取最新賽季繁中資料與百萬場勝率…</div>
         </div>
       </div>
     </section>
 
-    <!-- Smart Verdict Banner -->
+    <!-- Smart Verdict Callout -->
     <div id="verdictBox" class="verdict-box" style="display:none;"></div>
 
-    <!-- Results Section -->
+    <!-- Results -->
     <section id="resultsSection">
       <div class="result-bar" id="resultBar" style="display:none;">
-        <div class="tabs" id="resultTabs">
-          <button class="tab-btn active" data-tab="best">🔥 綜合最強推薦 <span class="tab-count" id="cntBest">0</span></button>
-          <button class="tab-btn" data-tab="full3">✨ 3 徽全吃 <span class="tab-count" id="cntFull3">0</span></button>
-          <button class="tab-btn" data-tab="drop1">🎯 棄 3 保 2（高勝率） <span class="tab-count" id="cntDrop1">0</span></button>
-          <button class="tab-btn" data-tab="solver">🧪 演算法自組變陣 <span class="tab-count" id="cntSolver">0</span></button>
+        <div class="ios-seg" id="resultTabs">
+          <button class="active" data-tab="best">🔥 綜合最強 <span class="tab-count tabular" id="cntBest">0</span></button>
+          <button data-tab="full3">✨ 3 徽全吃 <span class="tab-count tabular" id="cntFull3">0</span></button>
+          <button data-tab="drop1">🎯 棄 3 保 2 <span class="tab-count tabular" id="cntDrop1">0</span></button>
+          <button data-tab="solver">🧪 演算法變陣 <span class="tab-count tabular" id="cntSolver">0</span></button>
         </div>
-        <div style="font-size:0.76rem;color:var(--text-muted);">
-          排序依據：即時陣容均名 + 實戰羈絆階梯躍升（稜鏡/金級加權）
+        <div style="font-size:0.76rem;color:var(--text-tertiary);font-weight:500;">
+          點「複製遊戲代碼」→ 進《聯盟戰棋》陣容規劃器按「貼上」即可匯入
         </div>
       </div>
 
       <div id="compList" class="comp-list">
         <div class="empty-state">
           <h3>點選上方 1～3 個徽章，立刻算出本局最強陣容</h3>
-          <p style="font-size:0.84rem;">會自動同時評估「3 徽全吃」、「放棄最弱第 3 徽改玩 T0 強陣（棄 3 保 2）」以及「冷門組合演算法自組變陣」。</p>
+          <p style="font-size:0.86rem;">同時評估「3 徽全吃」、「放棄最弱第 3 徽改玩 T0 強陣（棄 3 保 2）」與「演算法自組變陣」，每張陣容卡都能一鍵複製遊戲內代碼。</p>
           <div id="presetRow" class="preset-row"></div>
         </div>
       </div>
     </section>
 
     <footer class="footer-note">
-      本工具為純靜態零伺服器網頁，每次開啟自動向 Riot Data Dragon 與即時排位聚合端點同步最新賽季（S19 → S20 → S21+）繁中資料與百萬場對戰統計，免維護、無廣告、零金鑰。<br />
-      實戰提醒：3 徽章僅決定陣容上限，開局請務必一併檢核「散裝方向（物理/法術）」、「海克斯強度」與「全場是否多人搶牌」。
+      純靜態免維護工具 · 每次開啟自動同步 Riot Data Dragon 與最新賽季即時排位數據（S19 → S20 → S21+）· 無廣告、免金鑰<br />
+      遊戲代碼依官方 Team Planner 格式動態生成（僅含棋子清單，不含裝備與站位）；開局請搭配散裝方向、海克斯與場上搶牌彈性調整。
     </footer>
   </div>
 
@@ -841,8 +1085,9 @@
 (function () {
   'use strict';
 
-  const CACHE_KEY = 'tft_3emblem_helper_cache_v2';
-  const CACHE_TTL_MS = 30 * 60 * 1000; // 30 分鐘軟快取，過期自動背景更新
+  const CACHE_KEY = 'tft_3emblem_helper_cache_v3';
+  const THEME_KEY = 'tft_3emblem_theme_v1';
+  const CACHE_TTL_MS = 30 * 60 * 1000;
 
   const state = {
     loading: true,
@@ -852,26 +1097,88 @@
     updatedAt: null,
     totalGames: 0,
     ddVersion: '',
-    // Normalized dictionaries
-    unitsByApi: {},      // apiName -> { apiName, name, cost, traits, traitApiNames, role, iconUrl }
-    shopUnits: [],       // Clean playable shop units for solver
-    traitsByApi: {},     // apiName -> { apiName, name, type, effects:[{minUnits, style}], isStarScaled, iconUrl, unitsCount }
-    emblems: [],         // [{ apiName, name, traitApi, traitName, category, comp, iconUrl, fallbackIconUrl, stats:{avg,top4,win,games} }]
+    unitsByApi: {},
+    shopUnits: [],
+    traitsByApi: {},
+    emblems: [],
     emblemByApi: {},
-    itemsByApi: {},      // apiName -> { name, iconUrl }
-    traitStats: {},      // `${traitApi}_${tierIdx}` -> { avg, top4, win, games }
-    comps: [],           // Live Meta Comps with stats, units, builds, stars, levelling
-    // UI state
-    selected: [],        // Array of emblem apiNames (max 3; supports duplicates)
-    mode: 'golem',       // 'golem' | 'item'
-    targetLevel: 8,      // 8 | 9
-    category: 'all',     // 'all' | 'spatula' | 'pan' | 'uncraft'
+    itemsByApi: {},
+    traitStats: {},
+    comps: [],
+    selected: [],
+    mode: 'golem',
+    targetLevel: 8,
+    category: 'all',
     search: '',
-    activeTab: 'best',   // 'best' | 'full3' | 'drop1' | 'solver'
+    pickerCollapsed: false,
+    activeTab: 'best',
     lastResults: { best: [], full3: [], drop1: [], solver: [] }
   };
 
-  // ---------- Utility helpers ----------
+  let toastTimer = null;
+
+  // ---------- Theme Init ----------
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('#themeSeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.theme === theme);
+    });
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  }
+
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  })();
+
+  // ---------- Toast ----------
+  function showToast(title, sub) {
+    const el = document.getElementById('iosToast');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastSub').textContent = sub || '';
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // ---------- Clipboard ----------
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  // ---------- Official TFT Team Planner Code Generator (S19 -> S20+) ----------
+  function buildTeamPlannerCode(unitApis) {
+    const codes = [];
+    for (const api of unitApis) {
+      const u = state.unitsByApi[api];
+      if (!u || !u.plannerCode) continue;
+      if (/^[0-9a-f]{3}$/.test(u.plannerCode)) {
+        codes.push(u.plannerCode);
+        if (codes.length >= 10) break;
+      }
+    }
+    if (codes.length === 0) return '';
+    while (codes.length < 10) codes.push('000');
+    return '02' + codes.join('') + state.setKey;
+  }
+
+  // ---------- Utility Helpers ----------
   function calcPlaceStats(placesArr) {
     if (!Array.isArray(placesArr) || placesArr.length < 8) return null;
     const p = placesArr.slice(0, 8);
@@ -928,7 +1235,6 @@
     }
     let arr = Array.from(byMin.values()).sort((a, b) => a.minUnits - b.minUnits);
 
-    // Fallback for traits whose CDragon/lookup effects only have placeholder minUnits=0 (e.g. OceanSong19)
     if (arr.length === 0) {
       const uCount = (rawTrait.units || []).length;
       if (uCount >= 6) {
@@ -938,8 +1244,6 @@
       }
     }
 
-    // For star-scaled traits (like Set 19 K/DA where minUnits are total star levels 3/5/7/10/13/15/21),
-    // convert star thresholds into approximate unit+emblem counts (assuming avg ~1.8★ per unit, emblem = +2★)
     if (isStarScaled && arr.length > 0 && arr[arr.length - 1].minUnits > 12) {
       const mapped = [];
       const seenU = new Set();
@@ -958,10 +1262,7 @@
 
   function getTraitTier(traitObj, count) {
     if (!traitObj || !traitObj.effects || count <= 0) return { tierIdx: 0, style: 0, minUnits: 0, nextMin: null };
-    let tierIdx = 0;
-    let style = 0;
-    let minUnits = 0;
-    let nextMin = null;
+    let tierIdx = 0, style = 0, minUnits = 0, nextMin = null;
     for (let i = 0; i < traitObj.effects.length; i++) {
       const bp = traitObj.effects[i];
       if (count >= bp.minUnits) {
@@ -995,16 +1296,36 @@
   // ---------- Live Auto-Updating Data Pipeline ----------
   async function fetchJson(url) {
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }
 
+  async function fetchLookupWithFallback(liveSetKey) {
+    try {
+      return await fetchJson(`https://data.metatft.com/lookups/${liveSetKey}_latest_zh_tw.json`);
+    } catch (e1) {
+      try {
+        return await fetchJson('https://data.metatft.com/lookups/latest_zh_tw.json');
+      } catch (e2) {
+        const cd = await fetchJson('https://raw.communitydragon.org/latest/cdragon/tft/zh_tw.json');
+        const nums = Object.keys(cd.sets || {}).map(Number).filter(Number.isFinite);
+        const maxSet = String(Math.max(...nums));
+        const s = cd.sets[maxSet];
+        return {
+          _metadata: { set: 'TFTSet' + maxSet, setName: 'Set ' + maxSet },
+          units: s.champions || [],
+          traits: s.traits || [],
+          items: cd.items || []
+        };
+      }
+    }
+  }
+
   async function loadAllData(forceRefresh = false) {
-    setStatus('正在連線同步最新賽季與對戰數據…', false);
+    setStatus('正在同步最新賽季數據…', false);
     document.getElementById('refreshBtn').disabled = true;
 
     try {
-      // Check localStorage cache first for instant startup
       if (!forceRefresh) {
         try {
           const cachedRaw = localStorage.getItem(CACHE_KEY);
@@ -1020,7 +1341,6 @@
         } catch (_) {}
       }
 
-      // 1. Parallel fetch live MetaTFT endpoints + Riot Data Dragon versions
       const [compsDataRes, compsStatsRes, itemStatsRes, traitStatsRes, ddVersions] = await Promise.all([
         fetchJson('https://api-hc.metatft.com/tft-comps-api/comps_data?queue=1100'),
         fetchJson('https://api-hc.metatft.com/tft-comps-api/comps_stats?queue=1100&patch=current'),
@@ -1032,7 +1352,6 @@
       const ddVer = ddVersions[0];
       const liveSetKey = compsDataRes?.results?.data?.tft_set || compsStatsRes?.tft_set || 'TFTSet19';
 
-      // 2. Parallel fetch exact zh_tw lookup for the LIVE Set + Riot Data Dragon zh_TW icon maps
       const [lookupRes, ddChampsRes, ddTraitsRes, ddItemsRes] = await Promise.all([
         fetchLookupWithFallback(liveSetKey),
         fetchJson(`https://ddragon.leagueoflegends.com/cdn/${ddVer}/data/zh_TW/tft-champion.json`),
@@ -1053,7 +1372,6 @@
         ddItems: ddItemsRes.data || {}
       };
 
-      // Save slimmed payload to cache (skip huge unused fields)
       try {
         const slimPayload = {
           liveSetKey,
@@ -1076,12 +1394,34 @@
           traitStatsRes,
           lookupRes: {
             _metadata: lookupRes._metadata,
-            units: (lookupRes.units || []).filter(u => u.cost >= 1 && u.traits && u.traits.length > 0),
-            traits: lookupRes.traits || [],
+            units: (lookupRes.units || [])
+              .filter(u => u.cost >= 1 && u.traits && u.traits.length > 0)
+              .map(u => ({
+                apiName: u.apiName,
+                name: u.name,
+                cost: u.cost,
+                traits: u.traits,
+                traitApiNames: u.traitApiNames,
+                role: u.role,
+                code: u.code,
+                codeValue: u.codeValue
+              })),
+            traits: (lookupRes.traits || []).map(t => ({
+              apiName: t.apiName,
+              name: t.name,
+              type: t.type,
+              desc: t.desc,
+              effects: t.effects,
+              units: t.units
+            })),
             items: (lookupRes.items || []).filter(it =>
-              /Emblem|徽章|紋章/i.test((it.apiName || '') + (it.name || '')) ||
-              (it.apiName && ddItemsRes.data && ddItemsRes.data[it.apiName])
-            )
+              /Emblem|徽章|紋章/i.test((it.apiName || '') + (it.name || ''))
+            ).map(it => ({
+              apiName: it.apiName,
+              name: it.name,
+              associatedTraits: it.associatedTraits,
+              composition: it.composition
+            }))
           },
           ddChamps: ddChampsRes.data || {},
           ddTraits: ddTraitsRes.data || {},
@@ -1092,37 +1432,16 @@
 
       hydrateFromPayload(payload);
       renderAll();
+      if (forceRefresh) showToast('已同步最新賽季數據', `Set ${state.setNum} · ${state.patchLabel}`);
     } catch (err) {
       console.error(err);
-      setStatus('連線失敗：' + err.message + '（請點重新同步）', false);
+      setStatus('連線失敗（請點右上角同步）', false);
       document.getElementById('emblemGrid').innerHTML =
-        `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#fda4af;">
-          無法載入最新數據（${err.message}）。請確認網路連線正常後點右上角「重新同步」。
+        `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--ios-red);">
+          無法載入最新數據（${err.message}）。請確認網路後點右上角「↻ 同步」。
         </div>`;
     } finally {
       document.getElementById('refreshBtn').disabled = false;
-    }
-  }
-
-  async function fetchLookupWithFallback(liveSetKey) {
-    try {
-      return await fetchJson(`https://data.metatft.com/lookups/${liveSetKey}_latest_zh_tw.json`);
-    } catch (e1) {
-      // Fallback: try latest_zh_tw or CommunityDragon
-      try {
-        return await fetchJson('https://data.metatft.com/lookups/latest_zh_tw.json');
-      } catch (e2) {
-        const cd = await fetchJson('https://raw.communitydragon.org/latest/cdragon/tft/zh_tw.json');
-        const nums = Object.keys(cd.sets || {}).map(Number).filter(Number.isFinite);
-        const maxSet = String(Math.max(...nums));
-        const s = cd.sets[maxSet];
-        return {
-          _metadata: { set: 'TFTSet' + maxSet, setName: 'Set ' + maxSet },
-          units: s.champions || [],
-          traits: s.traits || [],
-          items: cd.items || []
-        };
-      }
     }
   }
 
@@ -1133,30 +1452,22 @@
     const setMatch = String(p.liveSetKey).match(/(\d+)/);
     state.setNum = setMatch ? setMatch[1] : '?';
 
-    // Patch label
     const rp = p.compsStatsRes?.resolved_patch;
-    if (rp && rp.patch) {
-      state.patchLabel = `Patch ${rp.patch}${rp.b_patch_version || ''}`;
-    } else {
-      state.patchLabel = `v${p.ddVer}`;
-    }
+    state.patchLabel = rp && rp.patch ? `Patch ${rp.patch}${rp.b_patch_version || ''}` : `v${p.ddVer}`;
     state.updatedAt = p.compsStatsRes?.updated ? new Date(p.compsStatsRes.updated) : new Date();
 
-    // Trait stats lookup
     state.traitStats = {};
     for (const row of (p.traitStatsRes?.results || [])) {
       const st = calcPlaceStats(row.places);
       if (st && row.trait) state.traitStats[row.trait] = st;
     }
 
-    // Item stats lookup
     const itemStatsMap = {};
     for (const row of (p.itemStatsRes?.results || [])) {
       const st = calcPlaceStats(row.places);
       if (st && row.itemName) itemStatsMap[row.itemName] = st;
     }
 
-    // Items (for carry build icons)
     state.itemsByApi = {};
     for (const [api, obj] of Object.entries(p.ddItems || {})) {
       const imgFile = obj.image?.full;
@@ -1167,7 +1478,6 @@
       };
     }
 
-    // Traits
     state.traitsByApi = {};
     const traitNameToApi = {};
     for (const t of (p.lookupRes?.traits || [])) {
@@ -1190,7 +1500,6 @@
       if (!traitNameToApi[name]) traitNameToApi[name] = api;
     }
 
-    // Units
     state.unitsByApi = {};
     const seenShopKey = new Set();
     const shopUnits = [];
@@ -1202,6 +1511,11 @@
       const traitApis = (u.traitApiNames && u.traitApiNames.length)
         ? u.traitApiNames
         : u.traits.map(tn => traitNameToApi[tn]).filter(Boolean);
+
+      let plannerCode = '';
+      if (u.code) plannerCode = String(u.code).toLowerCase().trim().padStart(3, '0');
+      else if (u.codeValue) plannerCode = Number(u.codeValue).toString(16).toLowerCase().padStart(3, '0');
+
       const unitObj = {
         apiName: u.apiName,
         name: ddU?.name || u.name || u.apiName,
@@ -1211,11 +1525,11 @@
         role: u.role || '',
         isTank: /Tank|Fighter/i.test(u.role || ''),
         iconUrl,
+        plannerCode,
         inDDragon: Boolean(ddU)
       };
       state.unitsByApi[u.apiName] = unitObj;
 
-      // Filter out duplicate alternate-form units (keep official DDragon shop units)
       if (ddU && !/Cougar|Clone|Summon|Dummy|Golem/i.test(u.apiName)) {
         const dedupKey = unitObj.name + '|' + unitObj.traitApis.slice().sort().join(',');
         if (!seenShopKey.has(dedupKey)) {
@@ -1226,7 +1540,6 @@
     }
     state.shopUnits = shopUnits;
 
-    // Emblems
     const rawItems = p.lookupRes?.items || [];
     const emblems = [];
     const seenTraitEmb = new Set();
@@ -1238,7 +1551,6 @@
 
       let assocTrait = (it.associatedTraits && it.associatedTraits[0]) || null;
       if (!assocTrait) {
-        // Fallback match by stripping 徽章/紋章
         const cleanName = name.replace(/徽章|紋章/g, '').trim();
         assocTrait = traitNameToApi[cleanName] || null;
       }
@@ -1258,7 +1570,7 @@
         : '';
       const fallbackTraitImg = traitObj.iconUrl || '';
 
-      const embObj = {
+      emblems.push({
         apiName: api,
         name: (ddI?.name || name || (traitObj.name + '徽章')).replace(/徽章$/, ''),
         fullName: ddI?.name || name || (traitObj.name + '徽章'),
@@ -1270,11 +1582,9 @@
         isTraitFallback: !directImg,
         fallbackIconUrl: fallbackTraitImg,
         stats: itemStatsMap[api] || null
-      };
-      emblems.push(embObj);
+      });
     }
 
-    // Sort emblems: best avg placement first (so strong emblems are immediately easy to spot), then name
     emblems.sort((a, b) => {
       const aa = a.stats ? a.stats.avg : 9;
       const bb = b.stats ? b.stats.avg : 9;
@@ -1283,7 +1593,6 @@
     state.emblems = emblems;
     state.emblemByApi = Object.fromEntries(emblems.map(e => [e.apiName, e]));
 
-    // Live Meta Comps
     const statsByCluster = {};
     state.totalGames = 0;
     for (const row of (p.compsStatsRes?.results || [])) {
@@ -1308,20 +1617,15 @@
       } : null);
       if (!st || st.games < 150) continue;
 
-      // Build zh_TW comp name from c.name array
       let zhTitleParts = [];
       for (const n of (c.name || [])) {
-        if (n.type === 'trait' && state.traitsByApi[n.name]) {
-          zhTitleParts.push(state.traitsByApi[n.name].name);
-        } else if (n.type === 'unit' && state.unitsByApi[n.name]) {
-          zhTitleParts.push(state.unitsByApi[n.name].name);
-        }
+        if (n.type === 'trait' && state.traitsByApi[n.name]) zhTitleParts.push(state.traitsByApi[n.name].name);
+        else if (n.type === 'unit' && state.unitsByApi[n.name]) zhTitleParts.push(state.unitsByApi[n.name].name);
       }
       const zhName = zhTitleParts.length
         ? zhTitleParts.slice(0, 2).join(' ')
         : unitApis.slice(0, 2).map(u => state.unitsByApi[u].name).join(' ');
 
-      // Top carry builds (map unit -> top 3 item apiNames)
       const buildsByUnit = {};
       for (const b of (c.builds || [])) {
         if (b.unit && Array.isArray(b.buildName) && !buildsByUnit[b.unit]) {
@@ -1329,7 +1633,6 @@
         }
       }
 
-      // 3-star targets (top 2 most relevant units in cluster units)
       const starSet = new Set(
         (c.stars || []).filter(u => unitApis.includes(u) && state.unitsByApi[u].cost <= 3).slice(0, 2)
       );
@@ -1351,49 +1654,41 @@
     const timeStr = state.updatedAt
       ? state.updatedAt.toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
       : '';
-    setStatus(`Set ${state.setNum} · ${state.patchLabel} · 自動同步完成（${timeStr}）`, true);
+    setStatus(`Set ${state.setNum} · ${state.patchLabel}（${timeStr}）`, true);
     const gp = document.getElementById('gamesPill');
     gp.style.display = 'inline-flex';
-    gp.textContent = `即時統計 ${fmtNum(state.totalGames)} 場 · ${state.comps.length} 套主流陣容`;
+    gp.textContent = `${fmtNum(state.totalGames)} 場 · ${state.comps.length} 陣`;
   }
 
   function setStatus(msg, isLive) {
     const el = document.getElementById('statusPill');
-    el.className = 'pill' + (isLive ? ' live' : '');
-    el.innerHTML = `<span class="dot"></span> ${msg}`;
+    el.className = 'status-pill' + (isLive ? ' live' : '');
+    el.innerHTML = `<span class="status-dot"></span> ${msg}`;
   }
 
-  // ---------- Core Recommendation & Scoring Engine ----------
+  // ---------- Scoring Engine ----------
   function countBoardTraits(unitApis, extraTraitApis) {
     const counts = {};
     for (const uApi of unitApis) {
       const u = state.unitsByApi[uApi];
       if (!u) continue;
-      for (const tApi of u.traitApis) {
-        counts[tApi] = (counts[tApi] || 0) + 1;
-      }
+      for (const tApi of u.traitApis) counts[tApi] = (counts[tApi] || 0) + 1;
     }
-    for (const tApi of extraTraitApis) {
-      counts[tApi] = (counts[tApi] || 0) + 1;
-    }
+    for (const tApi of extraTraitApis) counts[tApi] = (counts[tApi] || 0) + 1;
     return counts;
   }
 
-  // Evaluate a single comp with a given set of emblems (plus optional 1-unit smart flex swap)
   function evaluateCompWithEmblems(comp, selectedEmblemApis) {
     const emblemObjs = selectedEmblemApis.map(api => state.emblemByApi[api]).filter(Boolean);
     const emblemTraits = emblemObjs.map(e => e.traitApi);
 
-    const baseCounts = countBoardTraits(comp.unitApis, []);
     let finalUnits = comp.unitApis.slice();
     let swapInfo = null;
 
-    // If targetLevel === 9 and comp has 8 units, or if swapping 1 low-value bot unlocks a dead emblem or upgrades a major breakpoint
     function scoreBoard(unitsArr) {
       const bCounts = countBoardTraits(unitsArr, []);
       const fullCounts = countBoardTraits(unitsArr, emblemTraits);
 
-      // Assign emblems (if item mode, find eligible holders on board who don't naturally have that trait)
       const assignments = [];
       const holderLoad = {};
       let usedCount = 0;
@@ -1408,14 +1703,12 @@
         const bTier = getTraitTier(tObj, bCounts[tApi] || 0);
         const fTier = getTraitTier(tObj, fullCounts[tApi] || 0);
 
-        // Eligible holder check (for item mode)
         let holderApi = null;
         if (state.mode === 'item') {
           const candidates = unitsArr
             .map(api => state.unitsByApi[api])
             .filter(u => u && !u.traitApis.includes(tApi) && (holderLoad[u.apiName] || 0) < 2)
             .sort((a, b) => {
-              // Spread emblems across different holders first, then prefer non-carry mid-high cost units
               const loadDiff = (holderLoad[a.apiName] || 0) - (holderLoad[b.apiName] || 0);
               if (loadDiff !== 0) return loadDiff;
               const aCarry = comp.buildsByUnit[a.apiName] ? 1 : 0;
@@ -1435,25 +1728,20 @@
 
         let delta = 0;
         if (didUpgrade) {
-          // Use REAL live trait tier placement jump from MetaTFT trait stats!
           const bStat = bTier.tierIdx > 0 ? state.traitStats[`${tApi}_${bTier.tierIdx}`] : null;
           const fStat = state.traitStats[`${tApi}_${fTier.tierIdx}`];
           if (bStat && fStat && bStat.games > 200 && fStat.games > 100) {
             delta = Math.max(0.16, Math.min(1.35, bStat.avg - fStat.avg));
           } else {
-            // Structural fallback weighted by nonlinear style tier
             delta = fTier.style >= 5 ? 1.15 : fTier.style >= 4 ? 0.62 : fTier.style >= 3 ? 0.36 : 0.22;
           }
-          // Extra nonlinear prismatic/gold excitement bonus
           if (fTier.style >= 5) { delta += 0.35; prismaticHit = true; }
           else if (fTier.style >= 4) { delta += 0.14; goldHit = true; }
           upgradedTraits[tApi] = { from: bCounts[tApi] || 0, to: fullCounts[tApi] || 0, style: fTier.style };
         } else if (isActive) {
-          // Trait is active on board (e.g. allows dropping a trait bot or enables 1-away flex)
           delta = 0.08;
         }
 
-        // Factor in emblem's own live placement strength
         if (isActive && emb.stats) {
           const embStrengthBonus = Math.max(-0.12, Math.min(0.28, (4.30 - emb.stats.avg) * 0.32));
           delta += embStrengthBonus;
@@ -1474,27 +1762,14 @@
         });
       }
 
-      // Compute realistic estimated placement with diminishing returns (avoids overly optimistic linear stacking)
       const effectiveLift = 1.05 * (1 - Math.exp(-Math.max(0, breakpointJumpScore) / 1.15));
       const estAvg = Math.max(2.95, comp.stats.avg - effectiveLift);
-      return {
-        fullCounts,
-        assignments,
-        usedCount,
-        breakpointJumpScore,
-        prismaticHit,
-        goldHit,
-        upgradedTraits,
-        estAvg
-      };
+      return { fullCounts, assignments, usedCount, breakpointJumpScore, prismaticHit, goldHit, upgradedTraits, estAvg };
     }
 
     let evalRes = scoreBoard(finalUnits);
     const nativeUsedCount = evalRes.usedCount;
 
-    // Smart 1-unit flex optimization:
-    // - If targetLevel > finalUnits.length (e.g. Lv9 on an 8-unit board), try adding 1 best flex unit from shopUnits
-    // - If an emblem is dead, only suggest a 1-unit swap if it brings a meaningful real upgrade (not forcing a 1-cost bot for a tiny bronze splash)
     const deadEmblemTraits = evalRes.assignments.filter(a => !a.used).map(a => a.emblem.traitApi);
     if (state.targetLevel > finalUnits.length || deadEmblemTraits.length > 0) {
       let bestCandidate = null;
@@ -1528,10 +1803,9 @@
 
         for (const outU of removable) {
           for (const cand of usefulUnits) {
-            if (cand.cost > 5 || cand.cost < 3) continue; // Only swap in real 3-5 cost flex units, never 1-2 cost trait bots
+            if (cand.cost > 5 || cand.cost < 3) continue;
             const trial = finalUnits.filter(x => x !== outU.apiName).concat([cand.apiName]);
             const r = scoreBoard(trial);
-            // Apply 0.22 swap disruption penalty: only adopt if swap clearly upgrades strength
             const penalizedEst = r.estAvg + 0.22;
             if (r.usedCount > bestUsed && penalizedEst < evalRes.estAvg - 0.06) {
               bestUsed = r.usedCount;
@@ -1549,7 +1823,6 @@
       }
     }
 
-    // Build active trait badges sorted by style desc, count desc
     const activeTraits = [];
     for (const [tApi, cnt] of Object.entries(evalRes.fullCounts)) {
       const tObj = state.traitsByApi[tApi];
@@ -1573,6 +1846,7 @@
       source: 'meta',
       comp,
       units: finalUnits,
+      teamCode: buildTeamPlannerCode(finalUnits),
       swapInfo,
       estAvg: evalRes.estAvg,
       baseAvg: comp.stats.avg,
@@ -1590,7 +1864,6 @@
     };
   }
 
-  // ---------- Layer 2: Instant In-Browser Combinatorial Board Solver ----------
   function runCombinatorialSolver(selectedEmblemApis, targetLevel) {
     const emblemObjs = selectedEmblemApis.map(api => state.emblemByApi[api]).filter(Boolean);
     if (emblemObjs.length === 0 || state.shopUnits.length < targetLevel) return [];
@@ -1601,23 +1874,15 @@
 
     function scoreCustomBoard(unitsArr) {
       const counts = countBoardTraits(unitsArr, emblemTraits);
-      let score = 0;
-      let usedEmb = 0;
-      let prismaticHit = false;
-      let goldHit = false;
-      let activeTraitCount = 0;
-      let tankCount = 0;
-      let carryPower = 0;
+      let score = 0, usedEmb = 0, prismaticHit = false, goldHit = false, activeTraitCount = 0, tankCount = 0, carryPower = 0;
 
       for (const uApi of unitsArr) {
         const u = state.unitsByApi[uApi];
         if (!u) continue;
         if (u.isTank) tankCount++;
-        // Favor realistic high-cost carries (4-cost & 5-cost) over 1-cost trait bots
         carryPower += u.cost === 1 ? 0.5 : u.cost === 2 ? 1.1 : u.cost === 3 ? 2.0 : u.cost === 4 ? 3.8 : u.cost === 5 ? 5.2 : 6.0;
       }
 
-      // Score traits using live MetaTFT trait tier stats when available
       for (const [tApi, cnt] of Object.entries(counts)) {
         const tObj = state.traitsByApi[tApi];
         if (!tObj) continue;
@@ -1632,50 +1897,33 @@
             if (tier.style >= 5) { score += 16; prismaticHit = true; }
             else if (tier.style >= 4) { score += 7; goldHit = true; }
           }
-          // Penalize wasted excess units above active tier
           const excess = cnt - tier.minUnits;
           if (excess > 0) score -= excess * 0.65;
         } else {
-          // Dead trait penalty
           score -= 0.45 * cnt;
         }
       }
 
-      // Strong requirement to activate selected emblems
       for (const tApi of emblemTraits) {
         const tier = getTraitTier(state.traitsByApi[tApi], counts[tApi] || 0);
-        if (tier.tierIdx > 0) {
-          usedEmb++;
-          score += 7.5;
-        } else {
-          score -= 9.0;
-        }
+        if (tier.tierIdx > 0) { usedEmb++; score += 7.5; }
+        else { score -= 9.0; }
       }
 
-      // Role balance (need at least 2-3 tanks)
       const tankPenalty = tankCount < 2 ? -6.0 : tankCount > 5 ? -2.5 : 2.5;
       score += carryPower * 0.55 + tankPenalty + activeTraitCount * 0.6;
-
       return { score, usedEmb, prismaticHit, goldHit, counts };
     }
 
-    // Generate diverse anchor seeds (bridge units sharing >=2 emblem traits, plus top 4/5-cost units for each emblem trait)
-    const bridges = pool.filter(u => {
-      const m = u.traitApis.filter(t => emblemTraits.includes(t)).length;
-      return m >= 2;
-    }).sort((a, b) => b.cost - a.cost);
+    const bridges = pool.filter(u => u.traitApis.filter(t => emblemTraits.includes(t)).length >= 2)
+      .sort((a, b) => b.cost - a.cost);
 
     const anchors = [];
     for (const tApi of new Set(emblemTraits)) {
-      const topCarries = pool
-        .filter(u => u.traitApis.includes(tApi))
-        .sort((a, b) => b.cost - a.cost)
-        .slice(0, 3);
+      const topCarries = pool.filter(u => u.traitApis.includes(tApi)).sort((a, b) => b.cost - a.cost).slice(0, 3);
       for (const c of topCarries) anchors.push([c.apiName]);
     }
-    if (bridges.length > 0) {
-      anchors.unshift(bridges.slice(0, 2).map(u => u.apiName));
-    }
+    if (bridges.length > 0) anchors.unshift(bridges.slice(0, 2).map(u => u.apiName));
 
     const candidates = [];
     const maxSeeds = Math.min(10, anchors.length);
@@ -1684,43 +1932,32 @@
       let board = anchors[s].slice();
       const inBoard = new Set(board);
 
-      // Greedy fill to targetLevel
       while (board.length < targetLevel) {
-        let bestU = null;
-        let bestSc = -1e9;
+        let bestU = null, bestSc = -1e9;
         for (const u of pool) {
           if (inBoard.has(u.apiName)) continue;
           board.push(u.apiName);
           const sc = scoreCustomBoard(board).score;
           board.pop();
-          if (sc > bestSc) {
-            bestSc = sc;
-            bestU = u.apiName;
-          }
+          if (sc > bestSc) { bestSc = sc; bestU = u.apiName; }
         }
         if (!bestU) break;
         board.push(bestU);
         inBoard.add(bestU);
       }
 
-      // 1-swap hill climbing refinement (2 passes)
       let curRes = scoreCustomBoard(board);
       for (let pass = 0; pass < 2; pass++) {
         let improved = false;
         for (let i = 0; i < board.length; i++) {
           const orig = board[i];
           inBoard.delete(orig);
-          let bestSwap = orig;
-          let bestSc = curRes.score;
+          let bestSwap = orig, bestSc = curRes.score;
           for (const u of pool) {
             if (inBoard.has(u.apiName)) continue;
             board[i] = u.apiName;
             const sc = scoreCustomBoard(board).score;
-            if (sc > bestSc + 0.05) {
-              bestSc = sc;
-              bestSwap = u.apiName;
-              improved = true;
-            }
+            if (sc > bestSc + 0.05) { bestSc = sc; bestSwap = u.apiName; improved = true; }
           }
           board[i] = bestSwap;
           inBoard.add(bestSwap);
@@ -1733,8 +1970,6 @@
     }
 
     candidates.sort((a, b) => b.res.score - a.res.score);
-
-    // Deduplicate boards (Jaccard similarity < 0.72) and keep top 4
     const unique = [];
     for (const cand of candidates) {
       const setA = new Set(cand.board);
@@ -1804,13 +2039,10 @@
           starSet: new Set()
         },
         units: unitsSorted,
+        teamCode: buildTeamPlannerCode(unitsSorted),
         swapInfo: null,
         solverScore: Math.round(item.res.score),
-        estAvg: null,
-        baseAvg: null,
-        top4: null,
-        win: null,
-        games: null,
+        estAvg: null, baseAvg: null, top4: null, win: null, games: null,
         tier: 'AI',
         usedCount: item.res.usedEmb,
         totalSelected: emblemObjs.length,
@@ -1827,42 +2059,27 @@
       state.lastResults = { best: [], full3: [], drop1: [], solver: [] };
       return;
     }
-
     const evaluated = state.comps.map(c => evaluateCompWithEmblems(c, state.selected));
     const nSel = state.selected.length;
 
-    // Full match (uses all selected emblems)
-    const full3 = evaluated
-      .filter(r => r.usedCount === nSel)
-      .sort((a, b) => a.estAvg - b.estAvg)
-      .slice(0, 15);
-
-    // Drop 1 Keep 2 (or partial match when 2-3 selected, using nSel - 1 emblems on high-tier meta comps)
-    const drop1 = evaluated
-      .filter(r => nSel >= 2 && r.usedCount === nSel - 1)
-      .sort((a, b) => a.estAvg - b.estAvg)
-      .slice(0, 15);
-
-    // Combined Best: rank all comps with >= max(1, nSel-1) used emblems by true estAvg
-    // Give slight tie-break preference to full3 if estAvg within 0.08
+    const full3 = evaluated.filter(r => r.usedCount === nSel).sort((a, b) => a.estAvg - b.estAvg).slice(0, 15);
+    const drop1 = evaluated.filter(r => nSel >= 2 && r.usedCount === nSel - 1).sort((a, b) => a.estAvg - b.estAvg).slice(0, 15);
     const best = evaluated
       .filter(r => r.usedCount >= Math.max(1, nSel - 1))
       .sort((a, b) => {
-        const scoreA = a.estAvg - (a.usedCount === nSel ? 0.06 : 0);
-        const scoreB = b.estAvg - (b.usedCount === nSel ? 0.06 : 0);
-        return scoreA - scoreB;
+        const sA = a.estAvg - (a.usedCount === nSel ? 0.06 : 0);
+        const sB = b.estAvg - (b.usedCount === nSel ? 0.06 : 0);
+        return sA - sB;
       })
       .slice(0, 15);
-
-    // Layer 2: Instant Combinatorial Solver
     const solver = runCombinatorialSolver(state.selected, state.targetLevel);
-
     state.lastResults = { best, full3, drop1, solver };
   }
 
   // ---------- Rendering ----------
   function renderAll() {
     renderSlots();
+    renderPickerCollapse();
     renderEmblemGrid();
     computeRecommendations();
     renderVerdict();
@@ -1870,9 +2087,24 @@
     renderPresets();
   }
 
+  function renderPickerCollapse() {
+    const btn = document.getElementById('togglePickerBtn');
+    const grid = document.getElementById('emblemGrid');
+    const head = document.getElementById('pickerHead');
+    if (state.selected.length >= 1) {
+      btn.style.display = 'inline-flex';
+      btn.textContent = state.pickerCollapsed ? '展開徽章盤' : '收合徽章盤';
+    } else {
+      btn.style.display = 'none';
+      state.pickerCollapsed = false;
+    }
+    grid.style.display = state.pickerCollapsed ? 'none' : 'grid';
+    head.classList.toggle('collapsed', state.pickerCollapsed);
+  }
+
   function renderSlots() {
     const wrap = document.getElementById('slotsWrap');
-    const labels = ['① 點選第 1 個徽章', '② 點選第 2 個徽章', '③ 點選第 3 個徽章'];
+    const labels = ['① 第 1 個徽章', '② 第 2 個徽章', '③ 第 3 個徽章'];
     wrap.innerHTML = [0, 1, 2].map(idx => {
       const api = state.selected[idx];
       if (!api || !state.emblemByApi[api]) {
@@ -1882,10 +2114,12 @@
       const avgStr = emb.stats ? `均名 ${emb.stats.avg.toFixed(2)}` : emb.traitName;
       return `
         <div class="slot filled" data-slot="${idx}" title="點擊移除 ${emb.fullName}">
-          <img src="${emb.iconUrl}" alt="${emb.name}" onerror="this.src='${emb.fallbackIconUrl}'" />
+          <div class="slot-img-box ${emb.isTraitFallback ? 'is-trait-fallback' : ''}">
+            <img src="${emb.iconUrl}" alt="${emb.name}" onerror="this.src='${emb.fallbackIconUrl}'" />
+          </div>
           <div class="slot-meta">
             <span class="slot-name">${emb.name}</span>
-            <span class="slot-stat ${avgClass(emb.stats?.avg)}">${avgStr}</span>
+            <span class="slot-stat tabular ${avgClass(emb.stats?.avg)}">${avgStr}</span>
           </div>
           <span class="slot-remove">✕</span>
         </div>
@@ -1906,7 +2140,7 @@
     });
 
     if (list.length === 0) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--text-muted);">找不到符合「${state.search}」的徽章</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--text-secondary);">找不到符合「${state.search}」的徽章</div>`;
       return;
     }
 
@@ -1915,13 +2149,11 @@
 
     grid.innerHTML = list.map(e => {
       const cnt = countMap[e.apiName] || 0;
-      const avgHtml = e.stats
-        ? `<span class="${avgClass(e.stats.avg)}">${e.stats.avg.toFixed(2)}</span>`
-        : `<span>--</span>`;
-      const uncraftHtml = e.category === 'uncraft' ? `<span class="uncraft-dot">不可合</span>` : '';
+      const avgHtml = e.stats ? `<span class="tabular ${avgClass(e.stats.avg)}">${e.stats.avg.toFixed(2)}</span>` : `<span>--</span>`;
+      const uncraftHtml = e.category === 'uncraft' ? `<span class="uncraft-pill">不可合</span>` : '';
       return `
-        <button class="emblem-btn ${cnt > 0 ? 'selected' : ''}" data-emb="${e.apiName}" title="${e.fullName}（${e.stats ? `均名 ${e.stats.avg.toFixed(2)} / 前四 ${e.stats.top4.toFixed(1)}% / 吃雞 ${e.stats.win.toFixed(1)}%` : '無獨立統計'}）">
-          ${cnt > 0 ? `<span class="emb-count-badge">${cnt}</span>` : ''}
+        <button class="emblem-btn ${cnt > 0 ? 'selected' : ''}" data-emb="${e.apiName}" title="${e.fullName}${e.stats ? `（均名 ${e.stats.avg.toFixed(2)} / 前四 ${e.stats.top4.toFixed(1)}% / 吃雞 ${e.stats.win.toFixed(1)}%）` : ''}">
+          ${cnt > 0 ? `<span class="emb-count-badge tabular">${cnt}</span>` : ''}
           <div class="emblem-icon-wrap ${e.isTraitFallback ? 'is-trait-fallback' : ''}">
             <img src="${e.iconUrl}" alt="${e.name}" loading="lazy" onerror="this.src='${e.fallbackIconUrl}'" />
           </div>
@@ -1936,47 +2168,40 @@
 
   function renderVerdict() {
     const box = document.getElementById('verdictBox');
-    if (state.selected.length === 0) {
-      box.style.display = 'none';
-      return;
-    }
+    if (state.selected.length === 0) { box.style.display = 'none'; return; }
     box.style.display = 'flex';
 
     const selObjs = state.selected.map(api => state.emblemByApi[api]).filter(Boolean);
     const sorted = selObjs.slice().sort((a, b) => (a.stats?.avg || 5) - (b.stats?.avg || 5));
     const bestEmb = sorted[0];
     const worstEmb = sorted[sorted.length - 1];
+    const { full3, drop1 } = state.lastResults;
 
-    const { full3, drop1, best } = state.lastResults;
     let headline = '';
-
     if (state.selected.length < 3) {
-      headline = `已選 ${state.selected.length} 個徽章（可繼續點選至 3 個）。目前以 <strong>${bestEmb.name}徽章</strong> 強度最高${bestEmb.stats ? `（均名 ${bestEmb.stats.avg.toFixed(2)}）` : ''}。`;
+      headline = `已選 ${state.selected.length} 個徽章（可再點選至 3 個）。目前以 <strong>${bestEmb.name}徽章</strong> 強度最高${bestEmb.stats ? `（均名 ${bestEmb.stats.avg.toFixed(2)}）` : ''}。`;
     } else if (full3.length === 0) {
       const topD = drop1[0];
-      headline = `⚠️ 主流強陣中無「3 徽全吃」固定模板 → <strong>強烈建議改走【棄 3 保 2】</strong>${topD ? `（首推 ${topD.comp.name}，預估均名 ${topD.estAvg.toFixed(2)}）` : ''}，或切到「🧪 演算法自組變陣」看特調陣！`;
+      headline = `⚠️ 主流強陣中無「3 徽全吃」固定模板 → <strong>強烈建議改走【棄 3 保 2】</strong>${topD ? `（首推 ${topD.comp.name}，預估均名 ${topD.estAvg.toFixed(2)}）` : ''}，或看「🧪 演算法變陣」。`;
     } else {
       const topFull = full3[0];
       const topDrop = drop1[0];
       const nativeFullCount = full3.filter(r => r.nativeUsedCount === 3).length;
       if (topDrop && topDrop.estAvg + 0.08 < topFull.estAvg) {
         const droppedName = topDrop.assignments.find(a => !a.used)?.emblem.name || worstEmb.name;
-        headline = `🎯 關鍵判斷：${nativeFullCount === 0 ? '主流陣中無原生「3 徽全吃」模板，且' : ''}<strong>【放棄 ${droppedName} 徽章】改玩「${topDrop.comp.name}」（預估 ${topDrop.estAvg.toFixed(2)}）</strong>勝率顯著高於硬湊 3 徽（${topFull.comp.name} ${topFull.estAvg.toFixed(2)}）！`;
+        headline = `🎯 關鍵判斷：${nativeFullCount === 0 ? '主流陣無原生「3 徽全吃」，且' : ''}<strong>【放棄 ${droppedName}】改玩「${topDrop.comp.name}」（預估 ${topDrop.estAvg.toFixed(2)}）</strong>勝率顯著高於硬湊 3 徽（${topFull.comp.name} ${topFull.estAvg.toFixed(2)}）！`;
       } else {
-        headline = `✨ 黃金三徽組合！找到 <strong>${full3.length} 套「3 徽全吃」強陣</strong>${nativeFullCount > 0 ? `（含 ${nativeFullCount} 套原生直玩）` : '（需微調補牌）'}，首推 <strong>${topFull.comp.name}</strong>（預估均名 ${topFull.estAvg.toFixed(2)}，前四率 ${topFull.top4.toFixed(1)}%）。`;
+        headline = `✨ 黃金三徽組合！找到 <strong>${full3.length} 套「3 徽全吃」強陣</strong>${nativeFullCount > 0 ? `（含 ${nativeFullCount} 套原生直玩）` : '（需補牌微調）'}，首推 <strong>${topFull.comp.name}</strong>（預估均名 ${topFull.estAvg.toFixed(2)}，前四 ${topFull.top4.toFixed(1)}%）。`;
       }
     }
 
     const chipsHtml = sorted.map((e, i) => {
-      const badge = i === 0 ? '👑核心' : (sorted.length === 3 && i === 2 ? '⚖️可棄順位' : '搭檔');
-      const st = e.stats ? `均名 ${e.stats.avg.toFixed(2)} · 吃雞 ${e.stats.win.toFixed(1)}%` : '待統計';
-      return `<span class="v-chip">${badge} <strong>${e.name}</strong>（<span class="${avgClass(e.stats?.avg)}">${st}</span>）</span>`;
+      const badge = i === 0 ? '👑核心' : (sorted.length === 3 && i === 2 ? '⚖️可棄' : '搭檔');
+      const st = e.stats ? `${e.stats.avg.toFixed(2)} · 吃雞 ${e.stats.win.toFixed(1)}%` : '待統計';
+      return `<span class="v-chip tabular">${badge} <strong>${e.name}</strong>（<span class="${avgClass(e.stats?.avg)}">${st}</span>）</span>`;
     }).join('');
 
-    box.innerHTML = `
-      <div class="verdict-main">${headline}</div>
-      <div class="verdict-emblems">${chipsHtml}</div>
-    `;
+    box.innerHTML = `<div class="verdict-main">${headline}</div><div class="verdict-emblems">${chipsHtml}</div>`;
   }
 
   function renderResults() {
@@ -1988,7 +2213,7 @@
       listEl.innerHTML = `
         <div class="empty-state">
           <h3>點選上方 1～3 個徽章，立刻算出本局最強陣容</h3>
-          <p style="font-size:0.84rem;">會自動同時評估「3 徽全吃」、「放棄最弱第 3 徽改玩 T0 強陣（棄 3 保 2）」以及「冷門組合演算法自組變陣」。</p>
+          <p style="font-size:0.86rem;">同時評估「3 徽全吃」、「放棄最弱第 3 徽改玩 T0 強陣（棄 3 保 2）」與「演算法自組變陣」，每張陣容卡都能一鍵複製遊戲內代碼。</p>
           <div id="presetRow" class="preset-row"></div>
         </div>
       `;
@@ -2004,95 +2229,92 @@
     const items = state.lastResults[state.activeTab] || [];
     if (items.length === 0) {
       const tip = state.activeTab === 'full3'
-        ? '目前主流排位陣容中沒有同時吃滿這 3 個徽章的固定陣容，請切到「🎯 棄 3 保 2」或「🧪 演算法自組變陣」查看最佳解法！'
+        ? '目前主流排位陣容中沒有同時吃滿這 3 個徽章的固定陣容，請切到「🎯 棄 3 保 2」或「🧪 演算法變陣」查看最佳解法！'
         : '此分類暫無結果，請切換其他分頁查看推薦。';
       listEl.innerHTML = `<div class="empty-state"><h3>此分頁無符合陣容</h3><p style="font-size:0.85rem;">${tip}</p></div>`;
       return;
     }
 
-    listEl.innerHTML = items.map((r, idx) => renderCompCard(r, idx + 1)).join('');
+    listEl.innerHTML = items.map((r, idx) => renderCompCard(r, idx + 1, idx)).join('');
   }
 
-  function renderCompCard(r, rank) {
+  function renderCompCard(r, rank, itemIdx) {
     const isFull = r.usedCount === r.totalSelected;
     const isSolver = r.source === 'solver';
-    const cardCls = isSolver ? 'is-solver' : (isFull ? 'is-full3' : 'is-drop1');
-
     const droppedList = r.assignments.filter(a => !a.used).map(a => a.emblem.name);
+
     let matchTag = '';
-    if (isSolver) {
-      matchTag = `<span class="tag tag-solver">🧪 演算法自組 · 吃 ${r.usedCount}/${r.totalSelected} 徽</span>`;
-    } else if (isFull) {
-      matchTag = `<span class="tag tag-full3">✓ ${r.totalSelected} 徽全吃</span>`;
-    } else {
-      matchTag = `<span class="tag tag-drop1">🎯 棄 3 保 2（棄：${droppedList.join('、')}）</span>`;
-    }
+    if (isSolver) matchTag = `<span class="badge badge-solver">🧪 演算法自組 · 吃 ${r.usedCount}/${r.totalSelected} 徽</span>`;
+    else if (isFull) matchTag = `<span class="badge badge-full3">✓ ${r.totalSelected} 徽全吃</span>`;
+    else matchTag = `<span class="badge badge-drop1">🎯 棄 3 保 2（棄：${droppedList.join('、')}）</span>`;
 
-    const prismTag = r.prismaticHit ? `<span class="tag tag-prism">🌈 突破稜鏡大羈絆</span>` : '';
-    const lvTag = r.comp.levelling ? `<span class="tag tag-style">${r.comp.levelling}</span>` : '';
+    const prismTag = r.prismaticHit ? `<span class="badge badge-prism">🌈 突破稜鏡</span>` : '';
+    const lvTag = r.comp.levelling ? `<span class="badge badge-style">${r.comp.levelling}</span>` : '';
 
-    // Stats strip
     let statsHtml = '';
     if (isSolver) {
       statsHtml = `
-        <div class="stats-strip">
+        <div class="stats-strip tabular">
           <div class="stat-cell">
-            <span class="stat-val" style="color:#d8b4fe;">${r.solverScore} 分</span>
+            <span class="stat-val" style="color:var(--ios-purple);">${r.solverScore} 分</span>
             <span class="stat-lbl">結構綜合評分</span>
           </div>
           <div class="stat-cell">
             <span class="stat-val">${r.activeTraits.length} 個</span>
-            <span class="stat-lbl">啟動羈絆數</span>
+            <span class="stat-lbl">啟動羈絆</span>
           </div>
         </div>
       `;
     } else {
       statsHtml = `
-        <div class="stats-strip">
+        <div class="stats-strip tabular">
           <div class="stat-cell">
             <span class="stat-val ${avgClass(r.estAvg)}">${r.estAvg.toFixed(2)}</span>
-            <span class="stat-lbl">預估均名（原 ${r.baseAvg.toFixed(2)}）</span>
+            <span class="stat-lbl">預估（原 ${r.baseAvg.toFixed(2)}）</span>
           </div>
           <div class="stat-cell">
-            <span class="stat-val" style="color:#34d399;">${r.top4.toFixed(1)}%</span>
+            <span class="stat-val" style="color:var(--ios-green);">${r.top4.toFixed(1)}%</span>
             <span class="stat-lbl">前四率</span>
           </div>
           <div class="stat-cell">
-            <span class="stat-val" style="color:#fbbf24;">${r.win.toFixed(1)}%</span>
+            <span class="stat-val" style="color:var(--ios-orange);">${r.win.toFixed(1)}%</span>
             <span class="stat-lbl">吃雞率</span>
           </div>
           <div class="stat-cell">
-            <span class="stat-val" style="color:var(--text-muted);">${fmtNum(r.games)}</span>
-            <span class="stat-lbl">即時場數</span>
+            <span class="stat-val" style="color:var(--text-secondary);">${fmtNum(r.games)}</span>
+            <span class="stat-lbl">場數</span>
           </div>
         </div>
       `;
     }
 
-    // Active traits
+    const copyBtnHtml = r.teamCode
+      ? `<button class="copy-code-btn" data-copy-code="${r.teamCode}" data-comp-name="${r.comp.name}" title="複製陣容規劃器代碼，直接貼進遊戲中">📋 複製遊戲代碼</button>`
+      : '';
+
+    const shareBtnHtml = `<button class="ios-btn ios-btn-tinted" data-share-idx="${itemIdx}" title="複製繁中陣容文字＋遊戲代碼貼到 LINE / Discord">分享</button>`;
+
     const traitsHtml = r.activeTraits.map(t => {
       const stCls = `t-style-${[1,3,4,5].includes(t.style) ? t.style : 1}`;
-      const upHtml = t.upgraded ? `<span class="trait-up">▲${t.upgradeInfo.from}→${t.upgradeInfo.to}</span>` : '';
+      const upHtml = t.upgraded ? `<span class="trait-up tabular">▲${t.upgradeInfo.from}→${t.upgradeInfo.to}</span>` : '';
       return `
         <span class="trait-pill ${stCls}">
           ${t.iconUrl ? `<img src="${t.iconUrl}" alt="${t.name}" />` : ''}
-          <span>${t.count} ${t.name}</span>
+          <span class="tabular">${t.count} ${t.name}</span>
           ${upHtml}
         </span>
       `;
     }).join('');
 
-    // Smart swap note
     let swapHtml = '';
     if (r.swapInfo) {
       if (r.swapInfo.type === 'add') {
-        swapHtml = `<div class="swap-note">💡 <strong>9 等補牌建議</strong>：多上一張 <strong>${r.swapInfo.inUnit.name}（${r.swapInfo.inUnit.cost}費）</strong>，直接把徽章羈絆價值拉滿！</div>`;
+        swapHtml = `<div class="swap-note">💡 補牌建議：多上一張 <strong>${r.swapInfo.inUnit.name}（${r.swapInfo.inUnit.cost}費）</strong>，直接把徽章羈絆價值拉滿（已自動寫入遊戲代碼）</div>`;
       } else if (r.swapInfo.type === 'swap') {
-        swapHtml = `<div class="swap-note">💡 <strong>變陣換牌建議</strong>：下掉 <strong>${r.swapInfo.outUnit.name}</strong> → 換上 <strong>${r.swapInfo.inUnit.name}（${r.swapInfo.inUnit.cost}費）</strong>，即可額外開出徽章羈絆！</div>`;
+        swapHtml = `<div class="swap-note">💡 變陣建議：下掉 <strong>${r.swapInfo.outUnit.name}</strong> → 換上 <strong>${r.swapInfo.inUnit.name}（${r.swapInfo.inUnit.cost}費）</strong>（已自動寫入遊戲代碼）</div>`;
       }
     }
 
-    // Map emblem holders by unit api
     const embByHolder = {};
     for (const a of r.assignments) {
       if (a.used && a.holderApi) {
@@ -2101,7 +2323,6 @@
       }
     }
 
-    // Champions sorted by cost desc
     const sortedUnits = r.units.slice().sort((a, b) => {
       const ua = state.unitsByApi[a], ub = state.unitsByApi[b];
       const aCarry = r.comp.buildsByUnit[a] ? 1 : 0;
@@ -2116,21 +2337,19 @@
       const isSwappedIn = r.swapInfo && r.swapInfo.inUnit.apiName === uApi;
       const buildItems = (r.comp.buildsByUnit[uApi] || []).map(itApi => {
         const itObj = state.itemsByApi[itApi];
-        return itObj && itObj.iconUrl
-          ? `<img src="${itObj.iconUrl}" alt="${itObj.name}" title="${itObj.name}" />`
-          : '';
+        return itObj && itObj.iconUrl ? `<img src="${itObj.iconUrl}" alt="${itObj.name}" title="${itObj.name}" />` : '';
       }).join('');
       const heldEmbs = embByHolder[uApi]
         ? embByHolder[uApi].map(n => `<div class="champ-emb-tag" title="配戴：${n}徽章">帶${n}</div>`).join('')
         : '';
 
       return `
-        <div class="champ-card" title="${u.name}（${u.cost}費）· 羈絆：${u.traits.join(' / ')}">
+        <div class="champ-card" title="${u.name}（${u.cost}費）· ${u.traits.join(' / ')}">
           <div class="champ-stars">${is3Star ? '★★★' : ''}</div>
           <div class="champ-img-box c${u.cost}">
             ${isSwappedIn ? '<span class="champ-swap-badge">補</span>' : ''}
             ${u.iconUrl ? `<img src="${u.iconUrl}" alt="${u.name}" loading="lazy" />` : ''}
-            <span class="champ-cost-tag">${u.cost}</span>
+            <span class="champ-cost-tag tabular">${u.cost}</span>
           </div>
           <div class="champ-name">${u.name}</div>
           ${heldEmbs || `<div class="champ-items">${buildItems}</div>`}
@@ -2138,19 +2357,16 @@
       `;
     }).join('');
 
-    // Footer emblem assignment summary
     const assignHtml = r.assignments.map(a => {
-      if (!a.used) {
-        return `<span class="assign-chip dropped">${a.emblem.name}徽章（棄用／未開羈絆）</span>`;
-      }
+      if (!a.used) return `<span class="assign-chip dropped">${a.emblem.name}（棄用）</span>`;
       const where = state.mode === 'golem'
         ? '魔像生效'
         : (a.holderApi && state.unitsByApi[a.holderApi] ? `給 ${state.unitsByApi[a.holderApi].name}` : '生效');
-      return `<span class="assign-chip used">${a.emblem.name}徽章 → ${where}（${a.traitCount}）</span>`;
+      return `<span class="assign-chip used tabular">${a.emblem.name} → ${where}（${a.traitCount}）</span>`;
     }).join('');
 
     return `
-      <article class="comp-card ${cardCls}">
+      <article class="comp-card">
         <div class="comp-head">
           <div class="comp-title-wrap">
             <span class="tier-badge tier-${r.tier}">${r.tier}</span>
@@ -2159,14 +2375,20 @@
             ${prismTag}
             ${lvTag}
           </div>
-          ${statsHtml}
+          <div class="comp-head-right">
+            ${statsHtml}
+            <div class="copy-actions">
+              ${copyBtnHtml}
+              ${shareBtnHtml}
+            </div>
+          </div>
         </div>
         <div class="traits-row">${traitsHtml}</div>
         ${swapHtml}
         <div class="champs-row">${champsHtml}</div>
         <div class="comp-foot">
           <div class="emblem-assign-list">${assignHtml}</div>
-          <span>${r.units.length} 人口棋盤</span>
+          <span class="tabular">${r.units.length} 人口棋盤</span>
         </div>
       </article>
     `;
@@ -2175,16 +2397,13 @@
   function renderPresets() {
     const row = document.getElementById('presetRow');
     if (!row || state.emblems.length < 6) return;
-    // Build 2 smart live presets from the current set's emblems so friends can 1-click try!
     const top3 = state.emblems.slice(0, 3);
     const mix3 = [state.emblems[0], state.emblems[Math.floor(state.emblems.length / 2)], state.emblems[state.emblems.length - 1]];
     const presets = [
-      { label: `試算熱門組合：${top3.map(e => e.name).join(' + ')}`, apis: top3.map(e => e.apiName) },
-      { label: `試算冷門/混搭：${mix3.map(e => e.name).join(' + ')}`, apis: mix3.map(e => e.apiName) }
+      { label: `熱門試算：${top3.map(e => e.name).join(' + ')}`, apis: top3.map(e => e.apiName) },
+      { label: `冷門混搭：${mix3.map(e => e.name).join(' + ')}`, apis: mix3.map(e => e.apiName) }
     ];
-    row.innerHTML = presets.map((p, i) =>
-      `<button class="btn preset-btn" data-pidx="${i}">⚡ ${p.label}</button>`
-    ).join('');
+    row.innerHTML = presets.map((p, i) => `<button class="ios-btn ios-btn-tinted preset-btn" data-pidx="${i}">⚡ ${p.label}</button>`).join('');
     row.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.pidx);
@@ -2197,12 +2416,23 @@
   }
 
   function syncTabUI() {
-    document.querySelectorAll('#resultTabs .tab-btn').forEach(b => {
+    document.querySelectorAll('#resultTabs button').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === state.activeTab);
     });
   }
 
   // ---------- Event Binding ----------
+  document.getElementById('themeSeg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-theme]');
+    if (!btn) return;
+    applyTheme(btn.dataset.theme);
+  });
+
+  document.getElementById('togglePickerBtn').addEventListener('click', () => {
+    state.pickerCollapsed = !state.pickerCollapsed;
+    renderPickerCollapse();
+  });
+
   document.getElementById('emblemGrid').addEventListener('click', (e) => {
     const btn = e.target.closest('.emblem-btn');
     if (!btn) return;
@@ -2211,13 +2441,9 @@
     if (state.selected.length < 3) {
       state.selected.push(api);
     } else {
-      // If already 3 selected: if clicked one is selected, remove one copy; otherwise replace oldest slot
       const idx = state.selected.indexOf(api);
       if (idx !== -1) state.selected.splice(idx, 1);
-      else {
-        state.selected.shift();
-        state.selected.push(api);
-      }
+      else { state.selected.shift(); state.selected.push(api); }
     }
     renderAll();
   });
@@ -2234,12 +2460,11 @@
 
   document.getElementById('clearBtn').addEventListener('click', () => {
     state.selected = [];
+    state.pickerCollapsed = false;
     renderAll();
   });
 
-  document.getElementById('refreshBtn').addEventListener('click', () => {
-    loadAllData(true);
-  });
+  document.getElementById('refreshBtn').addEventListener('click', () => loadAllData(true));
 
   document.getElementById('golemSeg').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-mode]');
@@ -2271,14 +2496,50 @@
   });
 
   document.getElementById('resultTabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('.tab-btn');
+    const btn = e.target.closest('button[data-tab]');
     if (!btn) return;
     state.activeTab = btn.dataset.tab;
     syncTabUI();
     renderResults();
   });
 
-  // Boot!
+  // Delegated Copy Code & Share Text clicks
+  document.getElementById('compList').addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('.copy-code-btn');
+    if (copyBtn) {
+      const code = copyBtn.dataset.copyCode;
+      const name = copyBtn.dataset.compName || '陣容';
+      if (!code) return;
+      const ok = await copyText(code);
+      if (ok) {
+        copyBtn.classList.add('copied');
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = '✓ 已複製代碼';
+        showToast(`已複製「${name}」遊戲代碼（進遊戲陣容規劃器直接貼上）`, code);
+        setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          copyBtn.textContent = orig;
+        }, 1800);
+      }
+      return;
+    }
+
+    const shareBtn = e.target.closest('button[data-share-idx]');
+    if (shareBtn) {
+      const idx = Number(shareBtn.dataset.shareIdx);
+      const r = (state.lastResults[state.activeTab] || [])[idx];
+      if (!r) return;
+      const selNames = state.selected.map(api => state.emblemByApi[api]?.name).filter(Boolean).join(' + ');
+      const unitNames = r.units.map(api => state.unitsByApi[api]?.name).filter(Boolean).join('、');
+      const traitsStr = r.activeTraits.slice(0, 6).map(t => `${t.count}${t.name}`).join(' / ');
+      const statsLine = r.estAvg ? `預估均名 ${r.estAvg.toFixed(2)}（前四 ${r.top4.toFixed(1)}%｜吃雞 ${r.win.toFixed(1)}%）` : `演算法結構評分 ${r.solverScore} 分`;
+      const txt = `【TFT Set ${state.setNum} 三徽章推薦】${selNames}\n陣容：${r.comp.name}｜${statsLine}\n羈絆：${traitsStr}\n棋子（${r.units.length}人口）：${unitNames}\n遊戲內陣容代碼：${r.teamCode}`;
+      const ok = await copyText(txt);
+      if (ok) showToast(`已複製「${r.comp.name}」文字＋遊戲代碼`, '可直接貼進 LINE / Discord 分享給朋友');
+    }
+  });
+
+  // Boot
   loadAllData(false);
 })();
 </script>
